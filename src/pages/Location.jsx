@@ -63,7 +63,7 @@ export default function Location() {
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
           Dr. Niranjan Ghag, orthopaedic surgeon, consults at {clinic.name} in {area}.
-          {clinic.hours?.[0] && ` OPD: ${clinic.hours[0].days}, ${clinic.hours[0].time}.`} Call or
+          {clinic.hours?.[0] && ` Hours: ${clinic.hours[0].days}, ${clinic.hours[0].time}.`} Call or
           WhatsApp {SITE.phoneDisplay} to confirm your time before you travel.
         </p>
 

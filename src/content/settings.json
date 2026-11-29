@@ -13,16 +13,8 @@
       "landmark": "Opposite Viviana Mall, next to Bank of Baroda",
       "hours": [
         {
-          "days": "Monday – Saturday",
-          "time": "6:00 PM – 8:00 AM (next morning)"
-        },
-        {
-          "days": "Sunday",
-          "time": "Available through the day – call or WhatsApp to confirm"
-        },
-        {
-          "days": "Emergency",
-          "time": "The hospital has 24-hour emergency cover"
+          "days": "All days",
+          "time": "Open 24 hours"
         }
       ]
     },
@@ -35,15 +27,7 @@
       "hours": [
         {
           "days": "Monday – Saturday",
-          "time": "4:00 PM – 6:00 PM; other times by appointment"
-        },
-        {
-          "days": "Sunday",
-          "time": "Available through the day – call or WhatsApp to confirm"
-        },
-        {
-          "days": "Emergency",
-          "time": "The hospital has 24-hour emergency cover"
+          "time": "OPD 4:00 – 6:00 PM · other times by appointment"
         }
       ]
     },
@@ -56,7 +40,7 @@
       "hours": [
         {
           "days": "All days",
-          "time": "By appointment – call or WhatsApp +91 90760 79000"
+          "time": "OPD by appointment"
         }
       ]
     },
@@ -69,7 +53,7 @@
       "hours": [
         {
           "days": "All days",
-          "time": "By appointment – call or WhatsApp +91 90760 79000"
+          "time": "OPD by appointment"
         }
       ]
     }

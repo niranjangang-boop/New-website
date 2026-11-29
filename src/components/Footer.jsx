@@ -67,6 +67,9 @@ export default function Footer() {
                   <Link to={`/locations/${slugify(clinic.name)}`} className="hover:underline">{clinic.name}</Link>
                 </p>
                 <p className="mt-1 text-sm leading-relaxed">{clinic.address}</p>
+                {clinic.hours?.map((h) => (
+                  <p key={`${h.days}-${h.time}`} className="mt-1 text-sm text-white/80">{h.days}: {h.time}</p>
+                ))}
                 <a
                   href={clinic.mapUrl}
                   target="_blank"

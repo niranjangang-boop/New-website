@@ -3,8 +3,8 @@
 // is edited there via the CMS; keep the two in step).
 //
 // Hours supplied by Dr. Ghag, 14 Nov 2026:
-//   Joshi's   Mon–Sat 6 PM – 8 AM (overnight); Sunday available through the day
-//   Kaizen    Mon–Sat 4 – 6 PM, other times by appointment; Sunday through the day
+//   Joshi's   open 24 hours, all days (updated 30 Nov 2026 to match the Google listing)
+//   Kaizen    Mon–Sat 4 – 6 PM, other times by appointment
 //   Borneo    by appointment
 //   Sahayogi  by appointment
 //
@@ -17,8 +17,8 @@ const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frid
 
 export const OPD = {
   "Joshi's Neurotrauma Centre": {
-    weekly: Object.fromEntries(MON_SAT.map((d) => [d, [18, 32]])),
-    schema: [{ days: MON_SAT, opens: '18:00', closes: '08:00' }],
+    weekly: {},
+    schema: [{ days: [0, 1, 2, 3, 4, 5, 6], opens: '00:00', closes: '23:59' }],
   },
   'Kaizen Super Speciality Hospital': {
     weekly: Object.fromEntries(MON_SAT.map((d) => [d, [16, 18]])),

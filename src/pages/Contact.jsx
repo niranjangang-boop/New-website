@@ -199,10 +199,10 @@ export default function Contact() {
               ))}
             </div>
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-500">
-              The hours above are Dr. Ghag&rsquo;s own consulting hours. Joshi&rsquo;s
-              Neurotrauma Centre and Kaizen Super Speciality Hospital also have 24-hour
-              emergency departments run by the hospitals. For any visit, call or message on
-              WhatsApp first to confirm the time and location. Consultation charges are
+              Joshi&rsquo;s Neurotrauma Centre is open 24 hours, all days. Kaizen Super
+              Speciality Hospital also has a 24-hour emergency department run by the
+              hospital. For any visit, call or message on WhatsApp first to confirm when
+              Dr. Ghag will be available and at which location. Consultation charges are
               explained when you book.
             </p>
           </section>
