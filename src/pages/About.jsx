@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
 import Seo from '../components/Seo.jsx';
 import Image from '../components/Image.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -19,6 +19,8 @@ import {
 } from '../data/credentials.js';
 
 export default function About() {
+  const tr = useT();
+  const D = tr.deep({ CURRENT_ROLES, FELLOWSHIPS, TRAINING, RESEARCH_HIGHLIGHTS, QUALIFICATIONS });
   // Reuses the #physician @id from index.html's global schema so Google merges
   // these credentials into the existing entity rather than seeing two doctors.
   const jsonLd = useMemo(
@@ -93,9 +95,9 @@ export default function About() {
       <section className="relative overflow-hidden px-4 py-16">
         <div className="blob -left-24 top-0 h-72 w-72 bg-brand-gold/15 animate-float-slow" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
-          <p className="eyebrow">About</p>
+          <p className="eyebrow">{tr('About')}</p>
           <h1 className="mt-2 font-serif text-4xl font-bold text-slate-900">
-            Dr. Niranjan Ghag — Credentials &amp; Training
+            {tr('Dr. Niranjan Ghag — Credentials & Training')}
           </h1>
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[2fr,3fr]">
@@ -104,14 +106,14 @@ export default function About() {
               <Image
                 src="/images/dr-ghag-photo.jpg"
                 webpSrc="/images/dr-ghag-photo.webp"
-                alt={`${SITE.fullName}, Orthopaedic Surgeon in Thane`}
+                alt={`${SITE.fullName}, ${tr('Orthopaedic Surgeon in Thane')}`}
                 width={1157}
                 height={1217}
                 aspect="4/5"
                 className="glass relative rounded-3xl p-2"
                 imgClassName="rounded-2xl"
               />
-              <p className="mt-4 text-center text-xs text-slate-500">{MEDICAL_COUNCIL_REG}</p>
+              <p className="mt-4 text-center text-xs text-slate-500">{tr(MEDICAL_COUNCIL_REG)}</p>
               <p className="mt-1 text-center text-xs text-slate-500">
                 ORCID:{' '}
                 <a href={ORCID_URL} target="_blank" rel="noopener noreferrer me" className="underline hover:text-brand-brown">
@@ -122,15 +124,12 @@ export default function About() {
 
             <div className="space-y-5 leading-relaxed text-slate-700">
               <p>
-                Dr. Niranjan Sunil Ghag is a Consultant Orthopaedic Surgeon practising in
-                Thane, Maharashtra. He holds an M.S. and D.N.B. in Orthopaedics and has
-                completed three sub-specialty fellowships — in joint replacement and
-                robotics, in arthroscopy and sports medicine, and in foot and ankle surgery.
+                {tr('Dr. Niranjan Sunil Ghag is a Consultant Orthopaedic Surgeon practising in Thane, Maharashtra. He holds an M.S. and D.N.B. in Orthopaedics and has completed three sub-specialty fellowships — in joint replacement and robotics, in arthroscopy and sports medicine, and in foot and ankle surgery.')}
               </p>
 
               <div className="glass rounded-2xl p-5">
                 <h2 className="font-serif text-lg font-bold text-slate-900">
-                  {CURRENT_ROLES.title}
+                  {D.CURRENT_ROLES.title}
                 </h2>
                 <ul className="mt-3 space-y-2">
                   {CURRENT_ROLES.hospitals.map((h) => (
@@ -142,19 +141,10 @@ export default function About() {
                 </ul>
               </div>
               <p>
-                His surgical training was built in high-volume government trauma centres —
-                Grant Government Medical College and Sir J.J. Group of Hospitals, Lokmanya
-                Tilak Municipal Medical College at Sion, and Dr. Shankarrao Chavan Government
-                Medical College in Nanded — where complex trauma arrives without appointment
-                and decisions are made at volume. His fellowship training at KIMS Sunshine
-                Bone and Joint Institute in Hyderabad added robotic and revision joint
-                replacement.
+                {tr('His surgical training was built in high-volume government trauma centres — Grant Government Medical College and Sir J.J. Group of Hospitals, Lokmanya Tilak Municipal Medical College at Sion, and Dr. Shankarrao Chavan Government Medical College in Nanded — where complex trauma arrives without appointment and decisions are made at volume. His fellowship training at KIMS Sunshine Bone and Joint Institute in Hyderabad added robotic and revision joint replacement.')}
               </p>
               <p>
-                He consults in English, Marathi and Hindi across his hospital appointments in
-                Thane, and treats knee and hip arthritis, sports injuries, foot and ankle
-                problems, and fractures and complex trauma — with non-surgical options
-                considered first wherever they are reasonable.
+                {tr('He consults in English, Marathi and Hindi across his hospital appointments in Thane, and treats knee and hip arthritis, sports injuries, foot and ankle problems, and fractures and complex trauma — with non-surgical options considered first wherever they are reasonable.')}
               </p>
             </div>
           </div>
@@ -162,10 +152,10 @@ export default function About() {
           {/* Qualifications */}
           <section className="mt-16" aria-labelledby="qualifications-heading">
             <h2 id="qualifications-heading" className="font-serif text-2xl font-bold text-slate-900">
-              Qualifications
+              {tr('Qualifications')}
             </h2>
             <ol className="mt-6 relative space-y-6 border-l-2 border-brand-gold/40 pl-6">
-              {QUALIFICATIONS.map((q, i) => (
+              {D.QUALIFICATIONS.map((q, i) => (
                 <Reveal key={q.degree} delay={i * 60}>
                   <li className="relative">
                     <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-gradient-to-br from-brand-gold to-brand-brown shadow-glow" aria-hidden="true" />
@@ -184,10 +174,10 @@ export default function About() {
           {/* Fellowships */}
           <section className="mt-16" aria-labelledby="fellowships-heading">
             <h2 id="fellowships-heading" className="font-serif text-2xl font-bold text-slate-900">
-              Sub-specialty Fellowship Training (completed)
+              {tr('Sub-specialty Fellowship Training (completed)')}
             </h2>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
-              {FELLOWSHIPS.map((f, i) => (
+              {D.FELLOWSHIPS.map((f, i) => (
                 <Reveal key={f.name} delay={i * 80}>
                   <div className="glass h-full rounded-3xl p-6">
                     <h3 className="font-bold leading-snug text-slate-900">{f.name}</h3>
@@ -202,10 +192,10 @@ export default function About() {
           {/* Training posts */}
           <section className="mt-16" aria-labelledby="training-heading">
             <h2 id="training-heading" className="font-serif text-2xl font-bold text-slate-900">
-              Residency &amp; Clinical Training
+              {tr('Residency & Clinical Training')}
             </h2>
             <ul className="mt-6 space-y-3">
-              {TRAINING.map((t) => (
+              {D.TRAINING.map((t) => (
                 <li key={`${t.role}-${t.institution}`} className="glass rounded-2xl px-5 py-4">
                   <p className="font-semibold text-slate-900">{t.role}</p>
                   <p className="text-sm text-slate-600">{t.institution}</p>
@@ -218,10 +208,10 @@ export default function About() {
           {/* Research */}
           <section className="mt-16" aria-labelledby="research-heading">
             <h2 id="research-heading" className="font-serif text-2xl font-bold text-slate-900">
-              Research &amp; Publications
+              {tr('Research & Publications')}
             </h2>
             <ul className="mt-6 space-y-3">
-              {RESEARCH_HIGHLIGHTS.map((r) => (
+              {D.RESEARCH_HIGHLIGHTS.map((r) => (
                 <li key={r} className="flex gap-3 leading-relaxed text-slate-700">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" aria-hidden="true" />
                   {r}
@@ -234,7 +224,7 @@ export default function About() {
           <div className="mt-16 grid gap-12 md:grid-cols-2">
             <section aria-labelledby="memberships-heading">
               <h2 id="memberships-heading" className="font-serif text-2xl font-bold text-slate-900">
-                Professional Memberships
+                {tr('Professional Memberships')}
               </h2>
               <ul className="mt-6 space-y-2.5">
                 {MEMBERSHIPS.map((m) => (
@@ -248,7 +238,7 @@ export default function About() {
 
             <section aria-labelledby="certifications-heading">
               <h2 id="certifications-heading" className="font-serif text-2xl font-bold text-slate-900">
-                Certifications
+                {tr('Certifications')}
               </h2>
               <ul className="mt-6 space-y-2.5">
                 {CERTIFICATIONS.map((c) => (
@@ -264,37 +254,25 @@ export default function About() {
           {/* Philosophy + CTA */}
           <section className="mt-16 max-w-3xl" aria-labelledby="philosophy-heading">
             <h2 id="philosophy-heading" className="font-serif text-2xl font-bold text-slate-900">
-              Approach to Treatment
+              {tr('Approach to Treatment')}
             </h2>
             <div className="mt-4 space-y-4 leading-relaxed text-slate-700">
               <p>
-                Not every orthopaedic problem needs an operation, and a good number are made
-                worse by one done too early. Weight management, physiotherapy, activity
-                modification and injections are genuinely effective for early arthritis and
-                for many soft-tissue problems, and they are the first conversation rather
-                than a formality before surgery.
+                {tr('Not every orthopaedic problem needs an operation, and a good number are made worse by one done too early. Weight management, physiotherapy, activity modification and injections are genuinely effective for early arthritis and for many soft-tissue problems, and they are the first conversation rather than a formality before surgery.')}
               </p>
               <p>
-                When surgery is the right answer, precision is what determines how long the
-                result lasts. Robotic assistance in joint replacement plans each bone cut in
-                3D and holds the instrument to that plan, protecting healthy bone and
-                ligament. Arthroscopy treats the joint through incisions a few millimetres
-                wide. Both aim to reduce what the body has to recover from. How quickly any one
-                person recovers depends on their health, the operation and their rehabilitation,
-                and that is discussed honestly before surgery.
+                {tr('When surgery is the right answer, precision is what determines how long the result lasts. Robotic assistance in joint replacement plans each bone cut in 3D and holds the instrument to that plan, protecting healthy bone and ligament. Arthroscopy treats the joint through incisions a few millimetres wide. Both aim to reduce what the body has to recover from. How quickly any one person recovers depends on their health, the operation and their rehabilitation, and that is discussed honestly before surgery.')}
               </p>
               <p>
-                Patients are told what the alternatives are, what the operation cannot fix,
-                and what recovery will realistically ask of them, in the language they are
-                most comfortable in.
+                {tr('Patients are told what the alternatives are, what the operation cannot fix, and what recovery will realistically ask of them, in the language they are most comfortable in.')}
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/book" className="btn-gradient">
-                Book a Consultation
+                {tr('Book a Consultation')}
               </Link>
               <Link to="/specialties/joint-replacement" className="btn-outline">
-                Explore Specialties
+                {tr('Explore Specialties')}
               </Link>
             </div>
           </section>

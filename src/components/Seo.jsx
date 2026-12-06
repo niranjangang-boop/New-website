@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { SITE } from '../data/site.js';
+import { LANGS, lp, langFromPath, translate } from '../lib/i18n.jsx';
 
 // Captured synchronously during render (works in both the browser and during
 // `renderToString` on the server, unlike useEffect, which never fires in SSR).
@@ -27,7 +29,21 @@ export function withBrand(title) {
  * Lightweight per-route SEO (no react-helmet needed).
  * Updates title, meta description, canonical and optional JSON-LD.
  */
-export default function Seo({ title, description, path = '/', jsonLd = null, lang = 'en', alternates = [] }) {
+export default function Seo({ title, description, path = '/', jsonLd = null, lang: langProp, alternates: altProp }) {
+  // Pages that do not pass `lang` exist in all three languages: derive the
+  // language from the URL, translate title/description, localize the path and
+  // emit hreflang alternates automatically. Article pages pass lang/alternates
+  // themselves because not every article is translated.
+  const routeLang = langFromPath(useLocation().pathname);
+  const auto = langProp === undefined;
+  const lang = auto ? routeLang : langProp;
+  let alternates = altProp || [];
+  if (auto) {
+    title = translate(title, lang);
+    description = translate(description, lang);
+    alternates = [...LANGS.map((l) => ({ hreflang: l, path: lp(path, l) })), { hreflang: 'x-default', path }];
+    path = lp(path, lang);
+  }
   const resolvedTitle = withBrand(title);
 
   // Synchronous write — runs during SSR render. On the client it's

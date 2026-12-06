@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
 import Seo from '../components/Seo.jsx';
 import Image from '../components/Image.jsx';
 import Clinics from '../components/Clinics.jsx';
 import Reveal from '../components/Reveal.jsx';
-import { SITE, SPECIALTIES, CLINIC_LIST_TEXT, CLINIC_COUNT_TEXT } from '../data/site.js';
+import { SITE, SPECIALTIES, CLINIC_LIST_TEXT, CLINIC_COUNT_TEXT, clinicBits } from '../data/site.js';
 
-const HOME_FAQ_JSONLD = {
+const HOME_FAQ = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -22,7 +22,7 @@ const HOME_FAQ_JSONLD = {
       name: 'Where does Dr. Niranjan Ghag consult in Thane?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `He consults at ${CLINIC_COUNT_TEXT} Thane West locations: ${CLINIC_LIST_TEXT}. OPD hours differ by location and are listed on the contact page; appointments can be requested by phone or WhatsApp at ${SITE.phoneDisplay}.`,
+        text: 'He consults at {count} Thane West locations: {list}. OPD hours differ by location and are listed on the contact page; appointments can be requested by phone or WhatsApp at {phone}.',
       },
     },
     {
@@ -45,6 +45,23 @@ const HOME_FAQ_JSONLD = {
 };
 
 export default function Home() {
+  const t = useT();
+  const list =
+    t.lang === 'en' || clinicBits.length < 2
+      ? CLINIC_LIST_TEXT
+      : `${clinicBits.slice(0, -1).join('; ')} ${t('and')} ${clinicBits[clinicBits.length - 1]}`;
+  const vars = { count: t(CLINIC_COUNT_TEXT), list, phone: SITE.phoneDisplay };
+  // Same questions and answers in the schema and on the page, in the page's language.
+  const HOME_FAQ_JSONLD = {
+    ...HOME_FAQ,
+    inLanguage: t.lang,
+    mainEntity: HOME_FAQ.mainEntity.map((q) => ({
+      ...q,
+      name: t(q.name),
+      acceptedAnswer: { ...q.acceptedAnswer, text: t(q.acceptedAnswer.text, vars) },
+    })),
+  };
+  const specialties = t.deep(SPECIALTIES);
   return (
     <>
       <Seo
@@ -64,25 +81,20 @@ export default function Home() {
           <div>
             <p className="glass inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-brown">
               <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-gold" aria-hidden="true" />
-              Dr. Niranjan Ghag · M.S. (Orthopaedics)
+              {t('Dr. Niranjan Ghag · M.S. (Orthopaedics)')}
             </p>
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-slate-900 lg:text-5xl">
-              Orthopaedic Surgeon in Thane West:{' '}
+              {t('Orthopaedic Surgeon in Thane West:')}{' '}
               <span className="bg-gradient-to-r from-brand-brown to-brand-gold bg-clip-text text-transparent">
-                Knee, Hip, Sports Injury &amp; Fracture Care
+                {t('Knee, Hip, Sports Injury & Fracture Care')}
               </span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-              Dr. Niranjan Ghag is an orthopaedic surgeon in Thane West, Maharashtra,
-              specialising in robotic-assisted joint replacement of the hip and knee,
-              foot &amp; ankle surgery, sports injuries &amp; arthroscopy, and complex
-              trauma &amp; fracture management. He consults at {CLINIC_LIST_TEXT} — all
-              in Thane West — in English, Marathi and Hindi. Non-surgical treatment is
-              considered first wherever it is reasonable.
+              {t('Dr. Niranjan Ghag is an orthopaedic surgeon in Thane West, Maharashtra, specialising in robotic-assisted joint replacement of the hip and knee, foot & ankle surgery, sports injuries & arthroscopy, and complex trauma & fracture management. He consults at {list} — all in Thane West — in English, Marathi and Hindi. Non-surgical treatment is considered first wherever it is reasonable.', vars)}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href="#clinic-heading" className="btn-outline">
-                Locations, OPD hours &amp; appointments
+                {t('Locations, OPD hours & appointments')}
               </a>
             </div>
           </div>
@@ -93,7 +105,7 @@ export default function Home() {
             <Image
               src="/images/dr-ghag-photo.jpg"
               webpSrc="/images/dr-ghag-photo-400.webp 400w, /images/dr-ghag-photo-540.webp 540w, /images/dr-ghag-photo.webp 969w"
-              alt="Dr. Niranjan Ghag, Orthopaedic Surgeon"
+              alt={t('Dr. Niranjan Ghag, Orthopaedic Surgeon')}
               width={1157}
               height={1217}
               aspect="4/5"
@@ -107,18 +119,15 @@ export default function Home() {
 
       {/* Specialties */}
       <section className="relative mx-auto max-w-6xl px-4 py-16" aria-labelledby="specialties-heading">
-        <p className="eyebrow justify-center text-center">Clinical Expertise</p>
+        <p className="eyebrow justify-center text-center">{t('Clinical Expertise')}</p>
         <h2 id="specialties-heading" className="mt-2 text-center font-serif text-3xl font-bold text-slate-900">
-          Specialties
+          {t('Specialties')}
         </h2>
         <p className="mt-4 text-center text-slate-600 leading-relaxed">
-          Dr. Ghag specialises in{' '}
-          <Link to="/procedures/knee-replacement" className="text-brand-gold underline hover:text-brand-brown">robotic knee replacement in Thane</Link>,{' '}
-          <Link to="/procedures/hip-replacement" className="text-brand-gold underline hover:text-brand-brown">total hip replacement</Link>, and{' '}
-          <Link to="/specialties/sports-arthroscopy" className="text-brand-gold underline hover:text-brand-brown">sports injury &amp; arthroscopy (keyhole) surgery</Link>.
+          <span dangerouslySetInnerHTML={{ __html: t('Dr. Ghag specialises in <a href="/procedures/knee-replacement" class="text-brand-gold underline hover:text-brand-brown">robotic knee replacement in Thane</a>, <a href="/procedures/hip-replacement" class="text-brand-gold underline hover:text-brand-brown">total hip replacement</a>, and <a href="/specialties/sports-arthroscopy" class="text-brand-gold underline hover:text-brand-brown">sports injury &amp; arthroscopy (keyhole) surgery</a>.') }} />
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SPECIALTIES.map((s, i) => (
+          {specialties.map((s, i) => (
             <Reveal key={s.slug} delay={i * 80}>
               <Link
                 to={`/specialties/${s.slug}`}
@@ -129,7 +138,7 @@ export default function Home() {
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{s.short}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-gold transition-transform duration-300 group-hover:translate-x-1">
-                  Learn more →
+                  {t('Learn more →')}
                 </span>
               </Link>
             </Reveal>
@@ -141,12 +150,12 @@ export default function Home() {
           these four questions, so the answer text has to exist in the markup —
           native <details> ships it whether or not the reader expands it. */}
       <section className="mx-auto max-w-3xl px-4 py-16" aria-labelledby="home-faq-heading">
-        <p className="eyebrow justify-center text-center">Common Questions</p>
+        <p className="eyebrow justify-center text-center">{t('Common Questions')}</p>
         <h2
           id="home-faq-heading"
           className="mt-2 text-center font-serif text-3xl font-bold text-slate-900"
         >
-          Frequently Asked Questions
+          {t('Frequently Asked Questions')}
         </h2>
         <div className="mt-8 space-y-3">
           {HOME_FAQ_JSONLD.mainEntity.map((q) => (

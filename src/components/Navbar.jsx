@@ -1,5 +1,7 @@
 import { useState, useRef } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink, useT, LANGS, LANG_LABEL, lp, enPath } from '../lib/i18n.jsx';
+import TRANSLATION_INDEX from '../data/translation-index.json';
 import { SITE } from '../data/site.js';
 import { PROCEDURES } from '../data/procedures.js';
 
@@ -22,7 +24,32 @@ const topLinks = [
   { to: '/education', label: 'Patient Education' },
 ];
 
+// Same page in another language. Articles not yet translated fall back to the
+// Patient Education hub in that language. Full page load (plain <a>) so the
+// language dictionary is fetched before the page renders.
+function LanguageSwitch({ className = '' }) {
+  const t = useT();
+  const base = enPath(useLocation().pathname);
+  const target = (l) => {
+    const m = /^\/education\/(.+)$/.exec(base);
+    if (l !== 'en' && m && !TRANSLATION_INDEX[l]?.includes(m[1])) return lp('/education', l);
+    return lp(base, l);
+  };
+  return (
+    <div className={`flex items-center gap-1 text-xs font-semibold ${className}`} aria-label="Language / भाषा">
+      {LANGS.map((l) =>
+        l === t.lang ? (
+          <span key={l} className="rounded-full bg-brand-gold/15 px-2.5 py-1 text-brand-brown" aria-current="true" lang={l}>{LANG_LABEL[l]}</span>
+        ) : (
+          <a key={l} href={target(l)} hrefLang={l} lang={l} className="rounded-full px-2.5 py-1 text-slate-600 hover:text-brand-gold">{LANG_LABEL[l]}</a>
+        )
+      )}
+    </div>
+  );
+}
+
 export default function Navbar() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [procOpen, setProcOpen] = useState(false);
   const closeTimer = useRef(null);
@@ -34,7 +61,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/40 bg-white/75 shadow-glass backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="group flex items-center gap-2" aria-label="Home">
+        <Link to="/" className="group flex items-center gap-2" aria-label={t('Home')}>
           <img src="/icon-192.png" alt="Dr. Niranjan Ghag – Orthopaedic Surgeon" width="36" height="36" className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" />
           <span className="font-serif text-lg font-bold text-brand-brown">
             {SITE.name}
@@ -53,7 +80,7 @@ export default function Navbar() {
                   }`
                 }
               >
-                {l.label}
+                {t(l.label)}
               </NavLink>
             </li>
           ))}
@@ -69,7 +96,7 @@ export default function Navbar() {
               className="flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-brand-gold transition-colors"
               aria-expanded={procOpen}
             >
-              Procedures
+              {t('Procedures')}
               <svg
                 className={`h-3.5 w-3.5 transition-transform ${procOpen ? 'rotate-180' : ''}`}
                 fill="none"
@@ -88,7 +115,7 @@ export default function Navbar() {
                   {GROUPS.filter((g) => grouped[g]?.length).map((group) => (
                     <div key={group}>
                       <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-brand-gold">
-                        {group}
+                        {t(group)}
                       </p>
                       <ul className="space-y-0.5">
                         {grouped[group].map((p) => (
@@ -98,7 +125,7 @@ export default function Navbar() {
                               className="block rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-brand-gold transition"
                               onClick={() => setProcOpen(false)}
                             >
-                              {p.name}
+                              {t(p.name)}
                             </Link>
                           </li>
                         ))}
@@ -115,8 +142,9 @@ export default function Navbar() {
             to="/book"
             className="rounded-full bg-gradient-to-r from-brand-brown to-brand-gold px-5 py-2 text-sm font-semibold text-white shadow-md shadow-brand-brown/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow"
           >
-            Book Appointment
+            {t('Book Appointment')}
           </NavLink>
+          <li><LanguageSwitch /></li>
         </ul>
 
         {/* Mobile hamburger */}
@@ -125,7 +153,7 @@ export default function Navbar() {
           onClick={() => setOpen(!open)}
           className="md:hidden rounded p-2 text-slate-700 hover:bg-slate-100"
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-label={t('Toggle menu')}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -144,7 +172,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block py-2.5 text-sm font-medium text-slate-700"
                 >
-                  {l.label}
+                  {t(l.label)}
                 </NavLink>
               </li>
             ))}
@@ -152,7 +180,7 @@ export default function Navbar() {
             {GROUPS.filter((g) => grouped[g]?.length).map((group) => (
               <li key={group}>
                 <p className="pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-brand-gold">
-                  {group}
+                  {t(group)}
                 </p>
                 <ul className="space-y-0.5 pl-2">
                   {grouped[group].map((p) => (
@@ -162,7 +190,7 @@ export default function Navbar() {
                         onClick={() => setOpen(false)}
                         className="block py-1.5 text-sm text-slate-700"
                       >
-                        {p.name}
+                        {t(p.name)}
                       </Link>
                     </li>
                   ))}
@@ -175,9 +203,10 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block rounded-full bg-gradient-to-r from-brand-brown to-brand-gold px-5 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-brand-brown/20"
               >
-                Book Appointment
+                {t('Book Appointment')}
               </NavLink>
             </li>
+            <li className="pt-3"><LanguageSwitch /></li>
           </ul>
         </div>
       )}

@@ -33,7 +33,7 @@ export const slugify = (s) =>
 
 // One-line list of all locations, built from settings.json so copy across the
 // site never drifts from the CMS (e.g. "A, Khopat; B, Ramachandra Nagar; and C, Naupada").
-const clinicBits = CLINICS.map((c) => `${c.name}, ${c.shortLocation.replace(/, Thane West$/, '')}`);
+export const clinicBits = CLINICS.map((c) => `${c.name}, ${c.shortLocation.replace(/, Thane West$/, '')}`);
 export const CLINIC_LIST_TEXT =
   clinicBits.length > 1
     ? `${clinicBits.slice(0, -1).join('; ')}; and ${clinicBits[clinicBits.length - 1]}`

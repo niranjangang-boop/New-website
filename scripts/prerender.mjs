@@ -159,14 +159,16 @@ const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ...sitemapRoutes.map((route) => {
-    const { priority, changefreq } = sitemapMeta(route);
-    const baseRoute = route.replace(/^\/(mr|hi)(?=\/education\/)/, '');
+    const baseRoute = route.replace(/^\/(mr|hi)(?=\/|$)/, '') || '/';
+    const { priority, changefreq } = /^\/(mr|hi)\/education\//.test(route) ? sitemapMeta(route) : sitemapMeta(baseRoute);
     const lastmod = ARTICLE_DATES[baseRoute] || BUILD_DATE;
-    // hreflang alternates for articles that exist in more than one language
+    // hreflang alternates: every non-article page exists in en/mr/hi; articles
+    // only in the languages they have been translated into.
     const slug = baseRoute.startsWith('/education/') ? baseRoute.slice('/education/'.length) : null;
-    const langs = slug ? ['en', ...['mr', 'hi'].filter((l) => TRANSLATION_INDEX[l].includes(slug))] : [];
+    const langs = slug ? ['en', ...['mr', 'hi'].filter((l) => TRANSLATION_INDEX[l].includes(slug))] : ['en', 'mr', 'hi'];
+    const loc = (l) => (l === 'en' ? baseRoute : baseRoute === '/' ? `/${l}` : `/${l}${baseRoute}`);
     const alts = langs.length > 1
-      ? [...langs.map((l) => [l, l === 'en' ? baseRoute : `/${l}${baseRoute}`]), ['x-default', baseRoute]]
+      ? [...langs.map((l) => [l, loc(l)]), ['x-default', baseRoute]]
           .map(([l, p]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${sitemapUrl(p)}" />`)
       : [];
     return [

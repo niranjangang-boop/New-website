@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
+import I18N_META from '../data/article-i18n-meta.json';
 import Seo from '../components/Seo.jsx';
 import { ARTICLES } from '../data/articles.js';
 import TRANSLATION_INDEX from '../data/translation-index.json';
@@ -31,21 +32,31 @@ const SEARCH_INDEX = ARTICLES.map((a) => ({
   text: norm([a.title, a.intro, a.category, ...(a.tags || []), a.slug.replace(/-/g, ' ')].join(' ')),
 }));
 
-const fmt = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const LOCALE = { en: 'en-GB', mr: 'mr-IN', hi: 'hi-IN' };
+const fmt = (iso, lang) => new Date(iso).toLocaleDateString(LOCALE[lang] || 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Title/intro in the visitor's language when the article is translated.
+const local = (a, lang) => (lang !== 'en' && I18N_META[lang]?.[a.slug]) || null;
 
 function ArticleCard({ a }) {
+  const t = useT();
+  const l = local(a, t.lang);
+  // Untranslated articles open in English.
+  const Title = l || t.lang === 'en' ? Link : 'a';
+  const target = l || t.lang === 'en' ? { to: `/education/${a.slug}` } : { href: `/education/${a.slug}/`, lang: 'en' };
   return (
     <li className="glass flex flex-col rounded-2xl p-5">
-      <Link to={`/education/${a.slug}`} className="font-serif text-lg font-bold leading-snug text-slate-900 hover:text-brand-brown">
-        {a.title}
-      </Link>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{a.intro}</p>
+      <Title {...target} className="font-serif text-lg font-bold leading-snug text-slate-900 hover:text-brand-brown">
+        {l ? l.title : a.title}
+        {!l && t.lang !== 'en' && <span className="ml-1 text-xs font-normal text-slate-400">(English)</span>}
+      </Title>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{l ? l.intro : a.intro.replace(/<[^>]+>/g, '')}</p>
       <p className="mt-3 text-xs text-slate-400">
-        {a.readTime} min read · Updated {fmt(a.dateModified || a.date)}
-        {TRANSLATION_INDEX.mr.includes(a.slug) && (
+        {t('{n} min read · Updated {date}', { n: a.readTime, date: fmt(a.dateModified || a.date, t.lang) })}
+        {t.lang === 'en' && TRANSLATION_INDEX.mr.includes(a.slug) && (
           <> · <Link to={`/mr/education/${a.slug}`} lang="mr" hrefLang="mr" className="underline hover:text-brand-brown">मराठी</Link></>
         )}
-        {TRANSLATION_INDEX.hi.includes(a.slug) && (
+        {t.lang === 'en' && TRANSLATION_INDEX.hi.includes(a.slug) && (
           <> · <Link to={`/hi/education/${a.slug}`} lang="hi" hrefLang="hi" className="underline hover:text-brand-brown">हिंदी</Link></>
         )}
       </p>
@@ -54,40 +65,43 @@ function ArticleCard({ a }) {
 }
 
 export default function Education() {
+  const t = useT();
   const [query, setQuery] = useState('');
   const results = useMemo(() => {
     const words = norm(query).split(/\s+/).filter(Boolean);
     if (!words.length) return null;
-    return SEARCH_INDEX.filter((e) => words.every((w) => e.text.includes(w))).map((e) => e.article);
-  }, [query]);
+    return SEARCH_INDEX.filter((e) => {
+      const l = local(e.article, t.lang);
+      const text = l ? `${e.text} ${norm(l.title)} ${norm(l.intro)}` : e.text;
+      return words.every((w) => text.includes(w));
+    }).map((e) => e.article);
+  }, [query, t.lang]);
 
   return (
     <>
       <Seo
         title="Patient Education Hub"
-        description={`${ARTICLES.length} surgeon-written guides on knee, hip, shoulder, hand, foot, spine and bone problems, grouped by body part. Many also in Marathi and Hindi.`}
+        description={t('{n} surgeon-written guides on knee, hip, shoulder, hand, foot, spine and bone problems, grouped by body part. Many also in Marathi and Hindi.', { n: ARTICLES.length })}
         path="/education"
       />
 
       <section className="relative overflow-hidden px-4 py-16">
         <div className="blob -right-24 top-0 h-72 w-72 bg-brand-gold/15 animate-float-slow" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
-          <p className="eyebrow">Patient Hub</p>
-          <h1 className="mt-2 font-serif text-4xl font-bold text-slate-900">Patient Education</h1>
+          <p className="eyebrow">{t('Patient Hub')}</p>
+          <h1 className="mt-2 font-serif text-4xl font-bold text-slate-900">{t('Patient Education')}</h1>
           <p className="mt-3 max-w-2xl text-slate-600">
-            Guides written by Dr. Niranjan Ghag to help you understand your condition, including when
-            surgery is and is not needed. Choose a body part below. Many guides are also available in
-            मराठी and हिंदी.
+            {t('Guides written by Dr. Niranjan Ghag to help you understand your condition, including when surgery is and is not needed. Choose a body part below. Many guides are also available in मराठी and हिंदी.')}
           </p>
 
           <div className="mt-8 max-w-xl">
-            <label htmlFor="edu-search" className="sr-only">Search the guides</label>
+            <label htmlFor="edu-search" className="sr-only">{t('Search the guides')}</label>
             <input
               id="edu-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search guides, e.g. knee replacement, ACL, heel pain"
+              placeholder={t('Search guides, e.g. knee replacement, ACL, heel pain')}
               className="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-slate-900 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/25"
             />
           </div>
@@ -95,7 +109,7 @@ export default function Education() {
           {results && (
             <section className="mt-10" aria-live="polite" aria-labelledby="search-h">
               <h2 id="search-h" className="font-serif text-2xl font-bold text-slate-900">
-                {results.length} {results.length === 1 ? 'guide' : 'guides'} found
+                {t(results.length === 1 ? '{n} guide found' : '{n} guides found', { n: results.length })}
               </h2>
               {results.length ? (
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -103,24 +117,24 @@ export default function Education() {
                 </ul>
               ) : (
                 <p className="mt-3 text-sm text-slate-600">
-                  No guide matches that yet. Try a simpler word such as &ldquo;knee&rdquo; or &ldquo;back&rdquo;, or browse by body part below.
+                  {t('No guide matches that yet. Try a simpler word such as “knee” or “back”, or browse by body part below.')}
                 </p>
               )}
             </section>
           )}
 
-          <nav aria-label="Body parts" className="mt-8 flex flex-wrap gap-2">
+          <nav aria-label={t('Body parts')} className="mt-8 flex flex-wrap gap-2">
             {sections.map((g) => (
               <a key={g.id} href={`#${g.id}`} className="rounded-full border border-slate-200 bg-white/70 px-4 py-1.5 text-sm text-slate-700 hover:border-brand-gold hover:text-brand-brown">
-                {g.name} <span className="text-slate-400">({g.items.length})</span>
+                {t(g.name)} <span className="text-slate-400">({g.items.length})</span>
               </a>
             ))}
           </nav>
 
           {sections.map((g) => (
             <section key={g.id} id={g.id} className="mt-14 scroll-mt-24" aria-labelledby={`${g.id}-h`}>
-              <h2 id={`${g.id}-h`} className="font-serif text-2xl font-bold text-slate-900">{g.name}</h2>
-              <p className="mt-2 max-w-3xl text-sm text-slate-600">{g.intro}</p>
+              <h2 id={`${g.id}-h`} className="font-serif text-2xl font-bold text-slate-900">{t(g.name)}</h2>
+              <p className="mt-2 max-w-3xl text-sm text-slate-600">{t(g.intro)}</p>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((a) => <ArticleCard key={a.slug} a={a} />)}
               </ul>

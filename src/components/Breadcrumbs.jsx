@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
 import { SITE } from '../data/site.js';
 
 /**
@@ -32,6 +32,7 @@ export function breadcrumbLd(items) {
 }
 
 export default function Breadcrumbs({ items, className = '' }) {
+  const t = useT();
   if (!items?.length) return null;
 
   return (
@@ -43,12 +44,12 @@ export default function Breadcrumbs({ items, className = '' }) {
             <li key={item.path} className="flex items-center gap-2">
               {isLast ? (
                 <span className="font-medium text-slate-700" aria-current="page">
-                  {item.name}
+                  {t(item.name)}
                 </span>
               ) : (
                 <>
                   <Link to={item.path} className="transition-colors hover:text-brand-gold">
-                    {item.name}
+                    {t(item.name)}
                   </Link>
                   <span aria-hidden="true" className="text-slate-300">
                     /

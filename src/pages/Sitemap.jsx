@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
+import I18N_META from '../data/article-i18n-meta.json';
 import Seo from '../components/Seo.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { ARTICLES } from '../data/articles.js';
@@ -32,19 +33,20 @@ const groups = [
     icon: 'M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zm0 0a2 2 0 0 1 2-2h13',
     links: [
       { to: '/education', label: 'Patient Education Hub', note: 'All articles & guides' },
-      ...ARTICLES.map((a) => ({ to: `/education/${a.slug}`, label: a.title, note: a.category })),
+      ...ARTICLES.map((a) => ({ to: `/education/${a.slug}`, label: a.title, note: a.category, article: a.slug })),
     ],
   },
   {
     title: 'Consulting Locations',
     icon: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z',
     links: [
-      ...CLINICS.map((c) => ({ to: `/locations/${slugify(c.name)}`, label: c.name, note: `${c.shortLocation} — OPD hours, map & booking` })),
+      ...CLINICS.map((c) => ({ to: `/locations/${slugify(c.name)}`, label: c.name, place: c.shortLocation, note: 'OPD hours, map & booking' })),
     ],
   },
 ];
 
 export default function Sitemap() {
+  const t = useT();
   return (
     <>
       <Seo
@@ -54,9 +56,9 @@ export default function Sitemap() {
       />
 
       <section className="mx-auto max-w-5xl px-4 py-16">
-        <h1 className="font-serif text-4xl font-bold text-slate-900">Sitemap</h1>
+        <h1 className="font-serif text-4xl font-bold text-slate-900">{t('Sitemap')}</h1>
         <p className="mt-3 max-w-2xl text-slate-600">
-          Every page on this site, organized for quick scanning.
+          {t('Every page on this site, organized for quick scanning.')}
         </p>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -73,24 +75,31 @@ export default function Sitemap() {
                     </svg>
                   </span>
                   <h2 id={`sm-${g.title}`} className="font-serif text-xl font-bold text-slate-900">
-                    {g.title}
+                    {t(g.title)}
                   </h2>
                 </div>
 
                 <ul className="mt-5 divide-y divide-slate-100">
-                  {g.links.map((l) => (
-                    <li key={l.to + l.label}>
-                      <Link
-                        to={l.to}
-                        className="group block rounded-xl py-3 px-2 transition-colors hover:bg-white/60"
-                      >
-                        <span className="font-medium text-slate-800 group-hover:text-brand-brown">
-                          {l.label}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-slate-500">{l.note}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {g.links.map((l) => {
+                    // Articles: translated title when available, otherwise the English page.
+                    const tr = l.article && t.lang !== 'en' ? I18N_META[t.lang]?.[l.article] : null;
+                    const english = l.article && t.lang !== 'en' && !tr;
+                    const Tag = english ? 'a' : Link;
+                    const target = english ? { href: `${l.to}/`, lang: 'en' } : { to: l.to };
+                    const label = tr ? tr.title : l.article ? l.label : t(l.label);
+                    const note = l.place ? `${t(l.place)} — ${t(l.note)}` : t(l.note);
+                    return (
+                      <li key={l.to + l.label}>
+                        <Tag {...target} className="group block rounded-xl py-3 px-2 transition-colors hover:bg-white/60">
+                          <span className="font-medium text-slate-800 group-hover:text-brand-brown">
+                            {label}
+                            {english && <span className="ml-1 text-xs font-normal text-slate-400">(English)</span>}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-slate-500">{note}</span>
+                        </Tag>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             </Reveal>

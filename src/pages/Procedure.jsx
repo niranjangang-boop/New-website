@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
+import { Link, useT, LANGS, lp, translate, localCrumbs } from '../lib/i18n.jsx';
+import I18N_META from '../data/article-i18n-meta.json';
 import { PROCEDURES } from '../data/procedures.js';
 import { SITE, CLINICS, SPECIALTIES, slugify } from '../data/site.js';
 import Reveal from '../components/Reveal.jsx';
@@ -25,8 +27,8 @@ function crumbs(proc) {
 // individual page is revised on its own.
 const CONTENT_REVIEWED = '2026-08-22';
 
-function formatReviewed(iso) {
-  return new Date(iso).toLocaleDateString('en-GB', {
+function formatReviewed(iso, lang = 'en') {
+  return new Date(iso).toLocaleDateString({ en: 'en-GB', mr: 'mr-IN', hi: 'hi-IN' }[lang] || 'en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -50,17 +52,18 @@ const BODY_LOCATION = {
 
 // Pure — builds the JSON-LD object with no DOM access, so it can run during
 // SSR (`renderToString`) as well as on the client.
-function buildSchema(proc) {
+function buildSchema(proc, lang = 'en') {
+  const url = `https://drniranjanghag.com${lp(`/procedures/${proc.slug}`, lang)}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'MedicalWebPage',
-        '@id': `https://drniranjanghag.com/procedures/${proc.slug}#page`,
-        url: `https://drniranjanghag.com/procedures/${proc.slug}/`,
+        '@id': `${url}#page`,
+        url: `${url}/`,
         name: proc.keywordTitle,
         description: proc.metaDescription,
-        inLanguage: 'en',
+        inLanguage: lang,
         dateModified: proc.reviewed || CONTENT_REVIEWED,
         reviewedBy: {
           '@type': 'Physician',
@@ -71,9 +74,9 @@ function buildSchema(proc) {
           '@type': 'MedicalProcedure',
           name: proc.name,
           procedureType: 'https://health-lifesci.schema.org/SurgicalProcedure',
-          bodyLocation: proc.bodyLocation || BODY_LOCATION[proc.slug] || undefined,
-          followup: 'Physiotherapy and structured rehabilitation',
-          preparation: 'Pre-operative fitness assessment and imaging',
+          bodyLocation: proc.bodyLocation || translate(BODY_LOCATION[proc.slug], lang) || undefined,
+          followup: translate('Physiotherapy and structured rehabilitation', lang),
+          preparation: translate('Pre-operative fitness assessment and imaging', lang),
           performer: {
             '@type': 'Physician',
             '@id': 'https://drniranjanghag.com/#physician',
@@ -82,14 +85,14 @@ function buildSchema(proc) {
           location: CLINICS.map((c) => ({
             '@type': 'MedicalClinic',
             name: c.name,
-            url: `https://drniranjanghag.com/locations/${slugify(c.name)}/`,
+            url: `https://drniranjanghag.com${lp(`/locations/${slugify(c.name)}`, lang)}/`,
           })),
         },
       },
       proc.faqs && proc.faqs.length
         ? {
             '@type': 'FAQPage',
-            '@id': `https://drniranjanghag.com/procedures/${proc.slug}#faq`,
+            '@id': `${url}#faq`,
             mainEntity: proc.faqs.map((f) => ({
               '@type': 'Question',
               name: f.q,
@@ -97,7 +100,7 @@ function buildSchema(proc) {
             })),
           }
         : null,
-      breadcrumbLd(crumbs(proc)),
+      breadcrumbLd(localCrumbs(crumbs(proc), lang)),
     ].filter(Boolean),
   };
 }
@@ -105,8 +108,9 @@ function buildSchema(proc) {
 // Client-only DOM injection — sets <title>/<meta description> and injects
 // the JSON-LD <script> tag. Called only from the useEffect below, so it
 // never executes during SSR.
-function applyHead(proc, schema) {
+function applyHead(proc, schema, lang) {
   document.title = withBrand(proc.keywordTitle);
+  document.documentElement.lang = lang;
   const el = document.querySelector('meta[name="description"]');
   if (el) el.setAttribute('content', proc.metaDescription);
 
@@ -163,31 +167,38 @@ function Accordion({ faqs }) {
 
 export default function Procedure() {
   const { slug } = useParams();
-  const proc = PROCEDURES.find((p) => p.slug === slug);
+  const t = useT();
+  const en = PROCEDURES.find((p) => p.slug === slug);
+  const proc = en && t.deep(en);
 
   // Synchronous — runs during SSR render (unlike useEffect), so the
   // prerender script can read headState right after renderToString.
   if (proc) {
     headState.title = withBrand(proc.keywordTitle);
     headState.description = proc.metaDescription;
-    headState.path = `/procedures/${proc.slug}`;
-    headState.jsonLd = buildSchema(proc);
+    headState.path = t.lp(`/procedures/${proc.slug}`);
+    headState.jsonLd = buildSchema(proc, t.lang);
+    headState.lang = t.lang;
+    headState.alternates = [
+      ...LANGS.map((l) => ({ hreflang: l, path: lp(`/procedures/${proc.slug}`, l) })),
+      { hreflang: 'x-default', path: `/procedures/${proc.slug}` },
+    ];
   }
 
   useEffect(() => {
     if (!proc) return;
-    applyHead(proc, buildSchema(proc));
+    applyHead(proc, buildSchema(proc, t.lang), t.lang);
 
     return () => {
       const s = document.getElementById('procedure-jsonld');
       if (s) s.remove();
     };
-  }, [proc]);
+  }, [slug, t.lang]);
 
   if (!proc) return <Navigate to="/404" replace />;
 
   const waMsg = encodeURIComponent(
-    `Hello Dr. Ghag, I would like to enquire about ${proc.name}. Please advise.`
+    `Hello Dr. Ghag, I would like to enquire about ${en.name}. Please advise.`
   );
   const waUrl = `https://wa.me/${SITE.phoneRaw}?text=${waMsg}`;
 
@@ -207,7 +218,7 @@ export default function Procedure() {
             className="mb-6 flex justify-center [&_a]:text-slate-300 [&_a:hover]:text-brand-gold [&_ol]:text-slate-400 [&_span[aria-current]]:text-white"
           />
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-gold">
-            Procedure
+            {t('Procedure')}
           </p>
           <h1 className="font-serif text-4xl font-bold leading-tight md:text-5xl">
             {proc.name}
@@ -216,10 +227,10 @@ export default function Procedure() {
             {proc.hero}
           </p>
           <p className="mt-4 text-sm text-slate-400">
-            By{' '}
+            {t('By')}{' '}
             <Link to="/about" className="underline hover:text-brand-gold">{SITE.name}</Link> ·{' '}
             <time dateTime={proc.reviewed || CONTENT_REVIEWED}>
-              Last updated {formatReviewed(proc.reviewed || CONTENT_REVIEWED)}
+              {t('Last updated')} {formatReviewed(proc.reviewed || CONTENT_REVIEWED, t.lang)}
             </time>
           </p>
         </div>
@@ -271,7 +282,7 @@ export default function Procedure() {
       {/* ── Sources ──────────────────────────────────────────────────── */}
       {proc.sources && proc.sources.length > 0 && (
         <div className="mx-auto max-w-3xl px-4 pt-6">
-          <h2 className="font-serif text-lg font-bold text-slate-900">Sources</h2>
+          <h2 className="font-serif text-lg font-bold text-slate-900">{t('Sources')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
             {proc.sources.map((c) => (
               <li key={c.url}>
@@ -288,7 +299,7 @@ export default function Procedure() {
         <section className="bg-gradient-to-b from-slate-50 to-white py-14">
           <div className="mx-auto max-w-3xl px-4">
             <h2 className="font-serif text-2xl font-bold text-brand-brown mb-6">
-              Frequently Asked Questions
+              {t('Frequently Asked Questions')}
             </h2>
             <div className="glass rounded-3xl px-2">
               <Accordion faqs={proc.faqs} />
@@ -303,17 +314,17 @@ export default function Procedure() {
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-dark to-slate-900 p-8 text-white shadow-glass-lg md:flex md:items-center md:justify-between md:gap-8">
             <div className="blob -right-10 -top-10 h-44 w-44 bg-brand-gold/15" aria-hidden="true" />
             <div className="relative">
-              <p className="font-serif text-xl font-bold mb-1">Locations &amp; OPD hours</p>
+              <p className="font-serif text-xl font-bold mb-1">{t('Locations & OPD hours')}</p>
               <ul className="text-slate-300 text-sm leading-relaxed">
                 {CLINICS.map((c) => (
                   <li key={c.name}>
                     <Link to={`/locations/${slugify(c.name)}`} className="underline hover:text-brand-gold">{c.name}</Link>
-                    <span className="text-slate-400"> · {c.shortLocation}</span>
+                    <span className="text-slate-400"> · {t(c.shortLocation)}</span>
                   </li>
                 ))}
               </ul>
               <p className="text-slate-400 text-xs mt-2">
-                Phone / WhatsApp {SITE.phoneDisplay}. Hours differ by location.
+                {t('Phone / WhatsApp {phone}. Hours differ by location.', { phone: SITE.phoneDisplay })}
               </p>
             </div>
             <div className="relative mt-6 flex flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row">
@@ -323,13 +334,13 @@ export default function Procedure() {
                 rel="noopener noreferrer"
                 className="rounded-full bg-gradient-to-r from-brand-brown to-brand-gold px-6 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-brand-brown/20 transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
               >
-                WhatsApp Us
+                {t('WhatsApp Us')}
               </a>
               <Link
                 to="/contact"
                 className="rounded-full border border-white/30 bg-white/5 px-6 py-2.5 text-center text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15 whitespace-nowrap"
               >
-                All hours &amp; directions
+                {t('All hours & directions')}
               </Link>
             </div>
           </div>
@@ -337,7 +348,7 @@ export default function Procedure() {
           {/* Internal links */}
           <div className="mt-10 border-t border-slate-200 pt-8">
             <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">
-              Related reading
+              {t('Related reading')}
             </p>
             <div className="flex flex-wrap gap-3">
               {proc.relatedArticles && proc.relatedArticles.map((a) => (
@@ -346,14 +357,14 @@ export default function Procedure() {
                   to={`/education/${a.slug}`}
                   className="rounded-full border border-slate-200 px-4 py-1.5 text-sm text-slate-700 transition-colors hover:border-brand-gold hover:text-brand-gold"
                 >
-                  {a.title}
+                  {(t.lang !== 'en' && I18N_META[t.lang]?.[a.slug]?.title) || a.title}
                 </Link>
               ))}
               <Link
                 to={`/specialties/${proc.specialty}`}
                 className="rounded-full border border-slate-200 px-4 py-1.5 text-sm text-slate-700 transition-colors hover:border-brand-gold hover:text-brand-gold"
               >
-                View specialty page →
+                {t('View specialty page →')}
               </Link>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../lib/i18n.jsx';
 import { SITE, CLINICS, SPECIALTIES, slugify } from '../data/site.js';
 import { PROCEDURES } from '../data/procedures.js';
 import { FOOTER_CREDENTIAL_LINE, ORCID_ID, ORCID_URL } from '../data/credentials.js';
@@ -6,6 +6,7 @@ import { FOOTER_CREDENTIAL_LINE, ORCID_ID, ORCID_URL } from '../data/credentials
 const featuredProcedures = PROCEDURES.filter((p) => p.featured);
 
 export default function Footer() {
+  const t = useT();
   return (
     <footer className="relative overflow-hidden bg-brand-dark text-slate-300">
       {/* Decorative gradient mesh */}
@@ -17,20 +18,20 @@ export default function Footer() {
         <div>
           <p className="font-serif text-lg font-bold text-white">{SITE.name}</p>
           <p className="mt-2 text-sm leading-relaxed">
-            Orthopaedic surgeon in Thane West — knee, hip, sports injury, foot &amp; ankle and fracture care.
+            {t('Orthopaedic surgeon in Thane West — knee, hip, sports injury, foot & ankle and fracture care.')}
           </p>
         </div>
 
         {/* Specialties */}
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-gold">
-            Specialties
+            {t('Specialties')}
           </p>
           <ul className="space-y-2 text-sm">
             {SPECIALTIES.map((s) => (
               <li key={s.slug}>
                 <Link to={`/specialties/${s.slug}`} className="transition-colors hover:text-white">
-                  {s.name}
+                  {t(s.name)}
                 </Link>
               </li>
             ))}
@@ -40,13 +41,13 @@ export default function Footer() {
         {/* Procedures (featured only) */}
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-gold">
-            Procedures
+            {t('Procedures')}
           </p>
           <ul className="space-y-2 text-sm">
             {featuredProcedures.map((p) => (
               <li key={p.slug}>
                 <Link to={`/procedures/${p.slug}`} className="transition-colors hover:text-white">
-                  {p.name}
+                  {t(p.name)}
                 </Link>
               </li>
             ))}
@@ -56,7 +57,7 @@ export default function Footer() {
         {/* Clinic Locations + Contact */}
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-gold">
-            {CLINICS.length > 1 ? 'Locations & Contact' : 'Clinic & Contact'}
+            {t(CLINICS.length > 1 ? 'Locations & Contact' : 'Clinic & Contact')}
           </p>
 
           {/* All clinic locations */}
@@ -68,7 +69,7 @@ export default function Footer() {
                 </p>
                 <p className="mt-1 text-sm leading-relaxed">{clinic.address}</p>
                 {clinic.hours?.map((h) => (
-                  <p key={`${h.days}-${h.time}`} className="mt-1 text-sm text-white/80">{h.days}: {h.time}</p>
+                  <p key={`${h.days}-${h.time}`} className="mt-1 text-sm text-white/80">{t(h.days)}: {t(h.time)}</p>
                 ))}
                 <a
                   href={clinic.mapUrl}
@@ -76,7 +77,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="mt-1 inline-block text-sm text-brand-gold transition-colors hover:text-white hover:underline"
                 >
-                  Get Directions →
+                  {t('Get Directions →')}
                 </a>
               </div>
             ))}
@@ -92,7 +93,7 @@ export default function Footer() {
             {SITE.phoneSecondaryDisplay && (
               <li>
                 <a href={`tel:+${SITE.phoneSecondaryRaw}`} className="transition-colors hover:text-white">
-                  {SITE.phoneSecondaryDisplay} <span className="text-slate-400">(alternate)</span>
+                  {SITE.phoneSecondaryDisplay} <span className="text-slate-400">{t('(alternate)')}</span>
                 </a>
               </li>
             )}
@@ -103,17 +104,17 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/contact" className="transition-colors hover:text-white">
-                Contact &amp; Locations
+                {t('Contact & Locations')}
               </Link>
             </li>
             <li>
               <Link to="/sitemap" className="transition-colors hover:text-white">
-                Sitemap
+                {t('Sitemap')}
               </Link>
             </li>
             <li>
               <Link to="/privacy" className="transition-colors hover:text-white">
-                Privacy Policy
+                {t('Privacy Policy')}
               </Link>
             </li>
           </ul>
@@ -121,7 +122,7 @@ export default function Footer() {
       </div>
 
       <div className="relative border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">
-        <p>{FOOTER_CREDENTIAL_LINE}</p>
+        <p>{t(FOOTER_CREDENTIAL_LINE)}</p>
         <p className="mt-1">
           ORCID:{' '}
           <a
@@ -133,7 +134,7 @@ export default function Footer() {
             {ORCID_ID}
           </a>
         </p>
-        <p className="mt-1">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+        <p className="mt-1">© {new Date().getFullYear()} {SITE.name}. {t('All rights reserved.')}</p>
       </div>
     </footer>
   );

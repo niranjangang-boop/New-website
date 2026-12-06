@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import { SITE, CLINICS } from '../data/site.js';
 import { slotsFor, PART_OF_DAY } from '../data/opd.js';
 import Reveal from './Reveal.jsx';
+import { useT } from '../lib/i18n.jsx';
 
 /**
  * Consulting locations with interactive WhatsApp booking.
  * Supports multiple clinic locations — add more via the CMS admin at /admin.
  */
 export default function Clinics() {
+  const t = useT();
   const [selectedClinic, setSelectedClinic] = useState(0);
   const [date, setDate] = useState('');
   const [slot, setSlot] = useState('');
@@ -37,10 +39,10 @@ export default function Clinics() {
   return (
     <section aria-labelledby="clinic-heading" className="mx-auto max-w-6xl px-4 py-16">
       <p className="eyebrow justify-center text-center">
-        {CLINICS.length > 1 ? 'Consulting Locations' : 'Consulting Location'}
+        {t(CLINICS.length > 1 ? 'Consulting Locations' : 'Consulting Location')}
       </p>
       <h2 id="clinic-heading" className="mt-2 text-center font-serif text-3xl font-bold text-slate-900">
-        Visit the Clinic
+        {t('Visit the Clinic')}
       </h2>
 
       {/* Location tabs — shown only when multiple clinics exist */}
@@ -76,23 +78,23 @@ export default function Clinics() {
             </span>
             <div>
               <h3 className="font-serif text-xl font-bold text-slate-900">{clinic.name}</h3>
-              <p className="text-sm font-medium text-brand-gold">{clinic.shortLocation}</p>
+              <p className="text-sm font-medium text-brand-gold">{t(clinic.shortLocation)}</p>
             </div>
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-slate-600">{clinic.address}</p>
           {clinic.landmark && (
-            <p className="mt-2 text-sm text-slate-500">{clinic.landmark}</p>
+            <p className="mt-2 text-sm text-slate-500">{t(clinic.landmark)}</p>
           )}
 
           {clinic.hours?.length > 0 && (
             <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">OPD Hours</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t('OPD Hours')}</p>
               <ul className="mt-2 space-y-1.5">
                 {clinic.hours.map((h) => (
                   <li key={h.days} className="flex justify-between text-sm">
-                    <span className="text-slate-600">{h.days}</span>
-                    <span className="font-semibold text-slate-900">{h.time}</span>
+                    <span className="text-slate-600">{t(h.days)}</span>
+                    <span className="font-semibold text-slate-900">{t(h.time)}</span>
                   </li>
                 ))}
               </ul>
@@ -106,13 +108,13 @@ export default function Clinics() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-brand-brown px-5 py-2.5 text-sm font-semibold text-brand-brown transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-brown hover:text-white"
             >
-              Get Directions
+              {t('Get Directions')}
             </a>
             <a
               href={`tel:+${SITE.phoneRaw}`}
               className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-100"
             >
-              Call {SITE.phoneDisplay}
+              {t('Call')} {SITE.phoneDisplay}
             </a>
           </div>
         </div>
@@ -120,10 +122,9 @@ export default function Clinics() {
         {/* WhatsApp booking */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-dark to-slate-900 p-8 text-white shadow-glass-lg">
           <div className="blob -right-10 -top-10 h-48 w-48 bg-brand-gold/15" aria-hidden="true" />
-          <h3 className="font-serif text-xl font-bold">Book via WhatsApp</h3>
+          <h3 className="font-serif text-xl font-bold">{t('Book via WhatsApp')}</h3>
           <p className="mt-1 text-sm text-slate-300">
-            Choose a location, day and time. This sends a booking request on WhatsApp;
-            the clinic team replies there to confirm the time.
+            {t('Choose a location, day and time. This sends a booking request on WhatsApp; the clinic team replies there to confirm the time.')}
           </p>
 
           <div className="mt-6 space-y-4">
@@ -131,7 +132,7 @@ export default function Clinics() {
             {CLINICS.length > 1 && (
               <div>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  Select Location
+                  {t('Select Location')}
                 </label>
                 <select
                   value={selectedClinic}
@@ -139,7 +140,7 @@ export default function Clinics() {
                   className="w-full rounded-xl border border-slate-600 bg-slate-800 px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none"
                 >
                   {CLINICS.map((c, i) => (
-                    <option key={i} value={i}>{c.name} — {c.shortLocation}</option>
+                    <option key={i} value={i}>{c.name} — {t(c.shortLocation)}</option>
                   ))}
                 </select>
               </div>
@@ -147,21 +148,21 @@ export default function Clinics() {
 
             <div>
               <label htmlFor="bk-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Your Name
+                {t('Your Name')}
               </label>
               <input
                 id="bk-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Full name"
+                placeholder={t('Full name')}
                 className="w-full rounded-xl border border-slate-600 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-gold focus:outline-none"
               />
             </div>
 
             <div>
               <label htmlFor="bk-date" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Preferred Date
+                {t('Preferred Date')}
               </label>
               <input
                 id="bk-date"
@@ -176,7 +177,7 @@ export default function Clinics() {
             {date && (
               <div>
                 <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  {slots === PART_OF_DAY ? 'Preferred time of day (by appointment)' : 'Preferred Time'}
+                  {t(slots === PART_OF_DAY ? 'Preferred time of day (by appointment)' : 'Preferred Time')}
                 </span>
                 <div className="grid max-h-40 grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
                   {slots.map((s) => (
@@ -190,7 +191,7 @@ export default function Clinics() {
                           : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                       }`}
                     >
-                      {s}
+                      {t(s)}
                     </button>
                   ))}
                 </div>
@@ -206,12 +207,10 @@ export default function Clinics() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.87-9.9 9.87zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z" />
               </svg>
-              Book Appointment on WhatsApp
+              {t('Book Appointment on WhatsApp')}
             </a>
             <p className="text-xs leading-relaxed text-slate-400">
-              Your name, date and time go only to the clinic&rsquo;s WhatsApp number to arrange
-              your appointment. See the{' '}
-              <a href="/privacy" className="underline hover:text-white">privacy policy</a>.
+              <span dangerouslySetInnerHTML={{ __html: t('Your name, date and time go only to the clinic’s WhatsApp number to arrange your appointment. See the <a href="/privacy" class="underline hover:text-white">privacy policy</a>.') }} />
             </p>
           </div>
         </div>

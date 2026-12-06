@@ -1,4 +1,5 @@
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
+import { Link, useT, localCrumbs, lp } from '../lib/i18n.jsx';
 import { useMemo } from 'react';
 import Seo from '../components/Seo.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -9,7 +10,19 @@ import { SITE } from '../data/site.js';
 import TRANSLATION_INDEX from '../data/translation-index.json';
 
 const LANG_PREFIX = { en: '', mr: '/mr', hi: '/hi' };
-const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const LOCALE = { en: 'en-GB', mr: 'mr-IN', hi: 'hi-IN' };
+const fmtDate = (iso, lang = 'en') => new Date(iso).toLocaleDateString(LOCALE[lang] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Internal links inside translated HTML point to the same language when that
+// page exists in it (every non-article page does; articles only if translated).
+function localizeLinks(html, lang) {
+  if (!html || lang === 'en') return html;
+  return html.replace(/href="(\/[^"]*)"/g, (m, p) => {
+    const a = /^\/education\/([^/#?]+)/.exec(p);
+    if (a && !TRANSLATION_INDEX[lang]?.includes(a[1])) return m;
+    return `href="${lp(p, lang)}"`;
+  });
+}
 
 const LANGS = [
   { code: 'en', label: 'English' },
@@ -21,6 +34,8 @@ const LANGS = [
 // Each language is its own indexable page with hreflang alternates. `preloaded`
 // carries the large Marathi/Hindi JSON for the localized routes so they render
 // fully during prerender (see MarathiArticle.jsx / HindiArticle.jsx).
+const BODY_LINKS = (html, lang) => localizeLinks(html, lang);
+
 export default function EducationArticle({ routeLang = 'en', preloaded = null }) {
   const { slug } = useParams();
   const lang = routeLang;
@@ -44,6 +59,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
       ? (TRANSLATIONS[lang]?.[slug] || extra[lang]?.[slug] || article)
       : article;
   const t = LABELS[lang] || LABELS.en;
+  const tr = useT();
 
   // Article + FAQ rich-result schema, in the page's own language
   const crumbs = useMemo(
@@ -63,7 +79,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
     return {
       '@context': 'https://schema.org',
       '@graph': [
-        breadcrumbLd(crumbs),
+        breadcrumbLd(localCrumbs(crumbs, lang)),
         {
           '@type': 'MedicalWebPage',
           headline: article.title,
@@ -131,9 +147,9 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
           {/* Language toggle */}
           <div className="glass flex rounded-full p-1" role="group" aria-label="Choose language">
             {LANGS.filter((l) => available.includes(l.code)).map((l) => (
-              <Link
+              <a
                 key={l.code}
-                to={langPath(l.code)}
+                href={langPath(l.code)}
                 hrefLang={l.code}
                 lang={l.code}
                 aria-current={lang === l.code ? 'page' : undefined}
@@ -144,14 +160,14 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
                 }`}
               >
                 {l.label}
-              </Link>
+              </a>
             ))}
           </div>
         </div>
 
         <header className="mt-6">
           <span className="inline-flex rounded-full bg-brand-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-brown">
-            {article.category}
+            {tr(article.category)}
           </span>
           <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
             {content.title}
@@ -161,34 +177,40 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
           </p>
           <p className="mt-1 text-sm text-slate-400">
             <time dateTime={article.date}>
-              {t.published || 'Published'} {fmtDate(article.date)}
+              {t.published || 'Published'} {fmtDate(article.date, lang)}
             </time>
             {article.dateModified && article.dateModified !== article.date && (
               <>
                 {' · '}
                 <time dateTime={article.dateModified}>
-                  {t.updated || 'Last updated'} {fmtDate(article.dateModified)}
+                  {t.updated || 'Last updated'} {fmtDate(article.dateModified, lang)}
                 </time>
               </>
             )}
           </p>
         </header>
 
-        {lang === 'en' && article.summary && (
+        {content.summary && (
           <div className="mt-8 rounded-2xl border-l-4 border-brand-gold bg-brand-gold/10 p-5">
-            <p className="text-xs font-bold uppercase tracking-wide text-brand-brown">Short answer</p>
-            <p className="mt-2 leading-relaxed text-slate-800">{article.summary}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-brand-brown">{tr('Short answer')}</p>
+            <p className="mt-2 leading-relaxed text-slate-800">{content.summary}</p>
           </div>
         )}
-        <p className="mt-8 text-lg leading-relaxed text-slate-700">{content.intro}</p>
+        {/<a\s/i.test(content.intro)
+          ? <p className="mt-8 text-lg leading-relaxed text-slate-700 [&_a]:text-brand-gold [&_a]:underline [&_a]:hover:text-brand-brown" dangerouslySetInnerHTML={{ __html: BODY_LINKS(content.intro, lang) }} />
+          : <p className="mt-8 text-lg leading-relaxed text-slate-700">{content.intro}</p>}
 
         {content.sections.map((s) => (
           <Reveal key={s.heading}>
             <section className="mt-10">
               <h2 className="font-serif text-2xl font-bold text-slate-900">{s.heading}</h2>
               {s.bodyHtml
-                ? <p className="mt-3 leading-relaxed text-slate-700 [&_a]:text-brand-gold [&_a]:underline [&_a]:hover:text-brand-brown" dangerouslySetInnerHTML={{ __html: s.bodyHtml }} />
-                : s.body && <p className="mt-3 leading-relaxed text-slate-700">{s.body}</p>
+                ? <p className="mt-3 leading-relaxed text-slate-700 [&_a]:text-brand-gold [&_a]:underline [&_a]:hover:text-brand-brown" dangerouslySetInnerHTML={{ __html: localizeLinks(s.bodyHtml, lang) }} />
+                : s.body && s.body.split(/\n\s*\n/).map((para, pi) =>
+                    /<a\s/i.test(para)
+                      ? <p key={pi} className="mt-3 leading-relaxed text-slate-700 [&_a]:text-brand-gold [&_a]:underline [&_a]:hover:text-brand-brown" dangerouslySetInnerHTML={{ __html: BODY_LINKS(para, lang) }} />
+                      : <p key={pi} className="mt-3 leading-relaxed text-slate-700">{para}</p>
+                  )
               }
               {/* `ordered: true` marks a genuine sequence (recovery weeks,
                   step-by-step processes) — semantically an <ol>, not a <ul>. */}
@@ -285,7 +307,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
 
         {content.footerNote && (
           <p className="mt-10 leading-relaxed text-slate-600 [&_a]:text-brand-gold [&_a]:underline [&_a]:hover:text-brand-brown"
-            dangerouslySetInnerHTML={{ __html: content.footerNote }} />
+            dangerouslySetInnerHTML={{ __html: localizeLinks(content.footerNote, lang) }} />
         )}
 
         <section className="mt-12">
@@ -308,7 +330,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
         {lang !== 'en' && t.translationNote && (
           <p className="mt-10 text-xs text-slate-500">
             {t.translationNote}{' '}
-            <Link to={langPath('en')} hrefLang="en" lang="en" className="underline">English</Link>
+            <a href={langPath('en')} hrefLang="en" lang="en" className="underline">English</a>
           </p>
         )}
       </article>

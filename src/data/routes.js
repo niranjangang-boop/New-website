@@ -38,7 +38,7 @@ export const LOCALIZED_ARTICLE_ROUTES = ['mr', 'hi'].flatMap((lang) =>
   TRANSLATION_INDEX[lang].map((slug) => `/${lang}/education/${slug}`)
 );
 
-export const ROUTES = [
+const EN_ROUTES = [
   '/',
   '/about',
   '/book',
@@ -48,7 +48,6 @@ export const ROUTES = [
   '/sitemap',
   '/education',
   ...ARTICLE_ROUTES,
-  ...LOCALIZED_ARTICLE_ROUTES,
   '/specialties/joint-replacement',
   '/specialties/foot-ankle',
   '/specialties/sports-arthroscopy',
@@ -56,3 +55,13 @@ export const ROUTES = [
   ...PROCEDURE_ROUTES,
   ...LOCATION_ROUTES,
 ];
+
+// Every non-article page also exists in Marathi (/mr/...) and Hindi (/hi/...).
+// Article translations are listed separately (LOCALIZED_ARTICLE_ROUTES) because
+// a new English article may not be translated yet.
+const isArticle = (r) => r.startsWith('/education/');
+export const LOCALIZED_PAGE_ROUTES = ['mr', 'hi'].flatMap((lang) =>
+  EN_ROUTES.filter((r) => !isArticle(r)).map((r) => (r === '/' ? `/${lang}` : `/${lang}${r}`))
+);
+
+export const ROUTES = [...EN_ROUTES, ...LOCALIZED_PAGE_ROUTES, ...LOCALIZED_ARTICLE_ROUTES];

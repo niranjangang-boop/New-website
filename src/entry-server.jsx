@@ -18,6 +18,12 @@ import MarathiArticle from './pages/MarathiArticle.jsx';
 import HindiArticle from './pages/HindiArticle.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { headState } from './components/Seo.jsx';
+import { setDict } from './lib/i18n.jsx';
+import mrDict from './i18n/mr.json';
+import hiDict from './i18n/hi.json';
+
+setDict('mr', mrDict);
+setDict('hi', hiDict);
 
 // SSR/prerender entry point — used only by `vite build --ssr` + scripts/prerender.mjs,
 // never shipped to the browser. Mirrors src/App.jsx's <Routes>, but every page is
@@ -42,6 +48,28 @@ function ServerApp() {
         <Route path="/specialties/:slug" element={<Specialty />} />
         <Route path="/procedures/:slug" element={<Procedure />} />
         <Route path="/locations/:slug" element={<Location />} />
+        <Route path="/mr" element={<Home />} />
+        <Route path="/hi" element={<Home />} />
+        <Route path="/mr/about" element={<About />} />
+        <Route path="/hi/about" element={<About />} />
+        <Route path="/mr/book" element={<Book />} />
+        <Route path="/hi/book" element={<Book />} />
+        <Route path="/mr/contact" element={<Contact />} />
+        <Route path="/hi/contact" element={<Contact />} />
+        <Route path="/mr/events" element={<Events />} />
+        <Route path="/hi/events" element={<Events />} />
+        <Route path="/mr/privacy" element={<Privacy />} />
+        <Route path="/hi/privacy" element={<Privacy />} />
+        <Route path="/mr/sitemap" element={<Sitemap />} />
+        <Route path="/hi/sitemap" element={<Sitemap />} />
+        <Route path="/mr/education" element={<Education />} />
+        <Route path="/hi/education" element={<Education />} />
+        <Route path="/mr/specialties/:slug" element={<Specialty />} />
+        <Route path="/hi/specialties/:slug" element={<Specialty />} />
+        <Route path="/mr/procedures/:slug" element={<Procedure />} />
+        <Route path="/hi/procedures/:slug" element={<Procedure />} />
+        <Route path="/mr/locations/:slug" element={<Location />} />
+        <Route path="/hi/locations/:slug" element={<Location />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
