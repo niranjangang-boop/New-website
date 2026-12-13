@@ -22,7 +22,7 @@ export const CURRENT_ROLES = {
 export const QUALIFICATIONS = [
   {
     degree: 'M.B.B.S.',
-    year: '2018',
+    year: '2019',
     institution: 'Sri Bhausaheb Hire Government Medical College, Dhule',
     university: 'Maharashtra University of Health Sciences',
   },

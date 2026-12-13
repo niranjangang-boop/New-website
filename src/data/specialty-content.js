@@ -77,10 +77,15 @@ export const SPECIALTY_CONTENT = {
       },
     ],
     footerNote:
-      'Read more on <a href="/education/early-signs-knee-arthritis">early signs of knee arthritis</a>, <a href="/education/robotic-knee-replacement-cost-thane">robotic knee replacement cost in Thane</a>, or the honest <a href="/procedures/robotic-vs-traditional-knee-replacement">robotic vs. traditional comparison</a>. Locations and OPD hours are on the <a href="/contact">contact page</a> in Thane West.',
+      'Read more on <a href="/education/early-signs-knee-arthritis/">early signs of knee arthritis</a>, <a href="/education/robotic-knee-replacement-cost-thane/">robotic knee replacement cost in Thane</a>, or the honest <a href="/procedures/robotic-vs-traditional-knee-replacement/">robotic vs. traditional comparison</a>. Locations and OPD hours are on the <a href="/contact/">contact page</a> in Thane West.',
   },
 
   'foot-ankle': {
+    sources: [
+      { label: "Plantar Fasciitis and Bone Spurs", url: "https://www.orthoinfo.org/bodypart/foot-ankle/plantar-fasciitis-and-bone-spurs", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Sprained Ankle", url: "https://www.orthoinfo.org/diseases--conditions/sprained-ankle/", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Bachmann LM et al. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ. 2003;326(7386):417", url: "https://pubmed.ncbi.nlm.nih.gov/12595378/", publisher: "PubMed" },
+    ],
     updated: '2026-11-14',
     metaDescription:
       'Foot & ankle surgeon in Thane West — bunions, flat foot, heel pain, Achilles problems, ankle instability and diabetic foot care by Dr. Niranjan Ghag.',
@@ -135,10 +140,16 @@ export const SPECIALTY_CONTENT = {
       },
     ],
     footerNote:
-      'Read more on <a href="/education/heel-pain-plantar-fasciitis">heel pain and plantar fasciitis</a> or <a href="/education/ankle-sprain-vs-fracture">telling an ankle sprain from a fracture</a>. See <a href="/procedures/foot-ankle-surgery">foot &amp; ankle surgery</a> with Dr. Ghag, or <a href="/contact">see locations and OPD hours</a>.',
+      'Read more on <a href="/education/heel-pain-plantar-fasciitis/">heel pain and plantar fasciitis</a> or <a href="/education/ankle-sprain-vs-fracture/">telling an ankle sprain from a fracture</a>. See <a href="/procedures/foot-ankle-surgery/">foot &amp; ankle surgery</a> with Dr. Ghag, or <a href="/contact/">see locations and OPD hours</a>.',
   },
 
   'sports-arthroscopy': {
+    sources: [
+      { label: "Anterior Cruciate Ligament (ACL) Injuries", url: "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Frobell RB et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331-42", url: "https://pubmed.ncbi.nlm.nih.gov/20660401/", publisher: "PubMed" },
+      { label: "Katz JN et al. Surgery versus physical therapy for a meniscal tear and osteoarthritis. N Engl J Med. 2013;368(18):1675-84", url: "https://pubmed.ncbi.nlm.nih.gov/23506518/", publisher: "PubMed" },
+      { label: "Sports Injuries", url: "https://www.niams.nih.gov/health-topics/sports-injuries", publisher: "National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIH)" },
+    ],
     updated: '2026-11-14',
     metaDescription:
       'Sports injury & arthroscopy in Thane West — ACL reconstruction, meniscus repair and shoulder keyhole surgery with structured return-to-sport care.',
@@ -199,10 +210,16 @@ export const SPECIALTY_CONTENT = {
       },
     ],
     footerNote:
-      'Read more on <a href="/education/acl-tear-symptoms-treatment">ACL tear symptoms and treatment</a> or the <a href="/education/acl-surgery-recovery-timeline">ACL surgery recovery timeline</a>. See <a href="/procedures/acl-reconstruction">ACL reconstruction</a> and <a href="/procedures/keyhole-surgery">keyhole surgery</a>, or <a href="/book">book an assessment</a>.',
+      'Read more on <a href="/education/acl-tear-symptoms-treatment/">ACL tear symptoms and treatment</a> or the <a href="/education/acl-surgery-recovery-timeline/">ACL surgery recovery timeline</a>. See <a href="/procedures/acl-reconstruction/">ACL reconstruction</a> and <a href="/procedures/keyhole-surgery/">keyhole surgery</a>, or <a href="/book/">book an assessment</a>.',
   },
 
   'trauma-fracture': {
+    sources: [
+      { label: "Fractures (non-complex): assessment and management (NG38)", url: "https://www.nice.org.uk/guidance/ng38", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Fractures (complex): assessment and management (NG37)", url: "https://www.nice.org.uk/guidance/ng37", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Internal Fixation for Fractures", url: "https://www.orthoinfo.org/treatment/surgical-treatment/internal-fixation-for-fractures", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Einhorn TA, Gerstenfeld LC. Fracture healing: mechanisms and interventions. Nat Rev Rheumatol. 2015;11(1):45-54", url: "https://pubmed.ncbi.nlm.nih.gov/25266456/", publisher: "PubMed" },
+    ],
     updated: '2026-11-14',
     metaDescription:
       'Complex fracture & trauma surgery in Thane West — intra-articular fractures, pelvic trauma, nonunion correction and polytrauma care by Dr. Niranjan Ghag.',
@@ -257,6 +274,6 @@ export const SPECIALTY_CONTENT = {
       },
     ],
     footerNote:
-      'Read more on <a href="/education/fracture-healing-surgery">how fractures heal and when surgery is needed</a> or <a href="/education/ankle-sprain-vs-fracture">ankle sprain vs. fracture</a>. See <a href="/procedures/trauma-surgery">trauma &amp; fracture surgery</a> with Dr. Ghag, or <a href="/contact">see locations and OPD hours</a>.',
+      'Read more on <a href="/education/fracture-healing-surgery/">how fractures heal and when surgery is needed</a> or <a href="/education/ankle-sprain-vs-fracture/">ankle sprain vs. fracture</a>. See <a href="/procedures/trauma-surgery/">trauma &amp; fracture surgery</a> with Dr. Ghag, or <a href="/contact/">see locations and OPD hours</a>.',
   },
 };

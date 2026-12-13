@@ -26,8 +26,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             priority: 0.8,
             generateRobotsTxt: true,
             robots: [
-              { userAgent: '*', allow: '/' },
-              { userAgent: '*', disallow: '/admin' },
+              // One group for '*': two separate '*' groups are ambiguous to some crawlers.
+              { userAgent: '*', allow: '/', disallow: '/admin' },
               // AI search / answer-engine crawlers — explicitly welcomed so the
               // site is eligible to be cited by ChatGPT, Perplexity, Gemini, Copilot, etc.
               { userAgent: 'GPTBot', allow: '/' },

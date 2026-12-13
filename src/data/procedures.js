@@ -1,7 +1,8 @@
 // Dedicated procedure landing pages — each targets a high-intent local keyword.
 // group:    organises the Navbar dropdown into sections.
-// featured: true = shown in Footer; false = accessible via nav dropdown & specialty pages.
+// featured: currently unused (the Footer lists every procedure).
 // relatedArticles: linked at the bottom of each procedure page.
+// summary:  40–60-word direct answer shown first under the hero (answer engines quote it).
 
 export const PROCEDURES = [
 
@@ -68,11 +69,13 @@ export const PROCEDURES = [
       { q: 'Is knee replacement covered by insurance/Mediclaim?', a: 'Most health insurance and Mediclaim policies in India cover knee replacement, including cashless treatment at network hospitals, subject to your policy terms and any waiting period for joint conditions. Bring your policy details to the consultation for a clear answer specific to your plan.' },
       { q: 'Is robotic knee replacement better than traditional, and is it worth the extra cost?', a: 'Robotic assistance improves implant alignment accuracy in trials, but long-term benefit is not yet proven and it is one factor among several — surgeon experience matters most either way. See our honest robotic vs. traditional comparison for a side-by-side look, including who it does and doesn\'t suit.' },
     ],
-    footerNote: 'Not sure knee replacement is right for you? Sports injuries and early cartilage damage can often be treated with <a href="/specialties/sports-arthroscopy">keyhole arthroscopy</a> instead. Read about <a href="/education/robotic-knee-replacement-cost-thane">robotic knee replacement cost in Thane</a> or see <a href="/contact">locations and OPD hours</a>.',
+    footerNote: 'Not sure knee replacement is right for you? Sports injuries and early cartilage damage can often be treated with <a href="/specialties/sports-arthroscopy/">keyhole arthroscopy</a> instead. Read about <a href="/education/robotic-knee-replacement-cost-thane/">robotic knee replacement cost in Thane</a> or see <a href="/contact/">locations and OPD hours</a>.',
   },
 
   {
     slug: 'hip-replacement',
+    summary:
+      "Total hip replacement replaces a worn or damaged hip joint — most often from arthritis or avascular necrosis (AVN) — with an artificial ball and socket. Dr. Niranjan Ghag performs conventional and robotic-assisted hip replacement in Thane West. Most patients start walking with support the day after surgery and go home within a few days.",
     reviewed: '2026-11-14',
     sources: [
       { label: 'Global study finds high success rate for hip and knee replacements (The Lancet, 2019)', url: 'https://www.bristol.ac.uk/news/2019/february/hip-knee-replacements.html', publisher: 'University of Bristol' },
@@ -183,6 +186,13 @@ export const PROCEDURES = [
 
   {
     slug: 'knee-pain',
+    summary:
+      "Knee pain has many causes — arthritis, a meniscus or ligament tear, kneecap problems or an old injury — and most of them improve without surgery. Dr. Niranjan Ghag, orthopaedic surgeon in Thane West, finds the cause and starts with the simplest treatment that works: exercises, medicines and injections, with surgery only when needed.",
+    sources: [
+      { label: "Common Knee Injuries", url: "https://www.orthoinfo.org/diseases--conditions/common-knee-injuries/", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Osteoarthritis in over 16s: diagnosis and management (NG226)", url: "https://www.nice.org.uk/guidance/ng226", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Katz JN et al. Surgery versus physical therapy for a meniscal tear and osteoarthritis. N Engl J Med. 2013;368(18):1675-84", url: "https://pubmed.ncbi.nlm.nih.gov/23506518/", publisher: "PubMed" },
+    ],
     name: 'Knee Pain Treatment',
     group: 'Joint Replacement',
     featured: false,
@@ -234,6 +244,12 @@ export const PROCEDURES = [
 
   {
     slug: 'joint-pain',
+    summary:
+      "Joint pain (sandhe dukhi / सांधेदुखी) is most often caused by osteoarthritis, injury, inflammation or overuse, and the right treatment depends on which one it is. Dr. Niranjan Ghag assesses knee, hip, shoulder and small-joint pain at four Thane West hospitals, and orders X-rays or blood tests only when they will change the plan.",
+    sources: [
+      { label: "Osteoarthritis in over 16s: diagnosis and management (NG226)", url: "https://www.nice.org.uk/guidance/ng226", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Bannuru RR et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578-1589", url: "https://pubmed.ncbi.nlm.nih.gov/31278997/", publisher: "PubMed" },
+    ],
     name: 'Joint Pain Treatment',
     group: 'Joint Replacement',
     featured: true,
@@ -288,6 +304,11 @@ export const PROCEDURES = [
 
   {
     slug: 'trauma-surgery',
+    sources: [
+      { label: "Fractures (complex): assessment and management (NG37)", url: "https://www.nice.org.uk/guidance/ng37", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Internal Fixation for Fractures", url: "https://www.orthoinfo.org/treatment/surgical-treatment/internal-fixation-for-fractures", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Einhorn TA, Gerstenfeld LC. Fracture healing: mechanisms and interventions. Nat Rev Rheumatol. 2015;11(1):45-54", url: "https://pubmed.ncbi.nlm.nih.gov/25266456/", publisher: "PubMed" },
+    ],
     name: 'Advanced Trauma & Fracture Surgery',
     group: 'Trauma & Fracture',
     featured: true,
@@ -341,6 +362,11 @@ export const PROCEDURES = [
 
   {
     slug: 'fracture-treatment',
+    sources: [
+      { label: "Fractures (non-complex): assessment and management (NG38)", url: "https://www.nice.org.uk/guidance/ng38", publisher: "National Institute for Health and Care Excellence (NICE)" },
+      { label: "Internal Fixation for Fractures", url: "https://www.orthoinfo.org/treatment/surgical-treatment/internal-fixation-for-fractures", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Einhorn TA, Gerstenfeld LC. Fracture healing: mechanisms and interventions. Nat Rev Rheumatol. 2015;11(1):45-54", url: "https://pubmed.ncbi.nlm.nih.gov/25266456/", publisher: "PubMed" },
+    ],
     name: 'Bone Fracture Treatment',
     group: 'Trauma & Fracture',
     featured: false,
@@ -393,6 +419,8 @@ export const PROCEDURES = [
 
   {
     slug: 'hand-wrist-surgery',
+    summary:
+      "Hand and wrist surgery treats wrist fractures, trigger finger, de Quervain's tendinitis, ganglion cysts and thumb-base arthritis. Many of these settle with a splint, injection or physiotherapy; surgery is advised when they do not, or when a fracture is out of place. Dr. Niranjan Ghag treats hand and wrist conditions at his Thane West hospitals.",
     name: 'Hand & Wrist Surgery',
     group: 'Trauma & Fracture',
     featured: false,
@@ -459,6 +487,8 @@ export const PROCEDURES = [
 
   {
     slug: 'foot-ankle-surgery',
+    summary:
+      "Foot and ankle surgery treats ankle fractures, ligament instability, bunions, flat feet, Achilles tendon problems and ankle arthritis. Dr. Niranjan Ghag holds a fellowship in foot and ankle surgery and starts with non-surgical care — footwear, braces, physiotherapy or injections — before recommending an operation at his Thane West hospitals.",
     name: 'Foot & Ankle Surgery',
     group: 'Foot & Ankle',
     featured: true,
@@ -524,6 +554,11 @@ export const PROCEDURES = [
 
   {
     slug: 'heel-pain',
+    summary:
+      "Heel pain is most commonly caused by plantar fasciitis — irritation of the thick band under the foot — and is usually worst with the first steps in the morning. Most people improve with stretching, better footwear and activity changes; injections or shockwave therapy help when it doesn't settle. Dr. Ghag treats heel pain in Thane West.",
+    sources: [
+      { label: "Plantar Fasciitis and Bone Spurs", url: "https://www.orthoinfo.org/bodypart/foot-ankle/plantar-fasciitis-and-bone-spurs", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+    ],
     name: 'Heel Pain & Plantar Fasciitis Treatment',
     group: 'Foot & Ankle',
     featured: false,
@@ -571,6 +606,13 @@ export const PROCEDURES = [
 
   {
     slug: 'acl-reconstruction',
+    summary:
+      "ACL reconstruction replaces a torn anterior cruciate ligament with a tendon graft using keyhole (arthroscopic) surgery. It is advised mainly when the knee keeps giving way or you want to return to pivoting sports. Dr. Niranjan Ghag, fellowship-trained in arthroscopy and sports medicine, performs ACL reconstruction in Thane West.",
+    sources: [
+      { label: "Anterior Cruciate Ligament (ACL) Injuries", url: "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+      { label: "Frobell RB et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331-42", url: "https://pubmed.ncbi.nlm.nih.gov/20660401/", publisher: "PubMed" },
+      { label: "Grindem H et al. Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study. Br J Sports Med. 2016;50(13):804-8", url: "https://pubmed.ncbi.nlm.nih.gov/27162233/", publisher: "PubMed" },
+    ],
     reviewed: '2026-11-14',
     name: 'ACL Reconstruction',
     group: 'Sports Medicine',
@@ -621,6 +663,10 @@ export const PROCEDURES = [
 
   {
     slug: 'sports-injuries',
+    sources: [
+      { label: "Sports Injuries", url: "https://www.niams.nih.gov/health-topics/sports-injuries", publisher: "National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIH)" },
+      { label: "Common Knee Injuries", url: "https://www.orthoinfo.org/diseases--conditions/common-knee-injuries/", publisher: "American Academy of Orthopaedic Surgeons (OrthoInfo)" },
+    ],
     name: 'Sports Injuries Treatment',
     group: 'Sports Medicine',
     featured: false,
@@ -731,6 +777,11 @@ export const PROCEDURES = [
 
   {
     slug: 'spine-surgery',
+    summary:
+      "Most back and neck pain, including sciatica from a slipped disc, settles without surgery within weeks to a few months. Spine surgery is considered when nerve pain does not improve, when there is weakness or numbness, or when an injury has made the spine unstable. Dr. Niranjan Ghag assesses spine problems in Thane West and explains every option.",
+    sources: [
+      { label: "Low back pain and sciatica in over 16s: assessment and management (NG59)", url: "https://www.nice.org.uk/guidance/ng59", publisher: "National Institute for Health and Care Excellence (NICE)" },
+    ],
     name: 'Spine Surgery',
     group: 'Spine Surgery',
     featured: true,
@@ -791,6 +842,8 @@ export const PROCEDURES = [
 
   {
     slug: 'shoulder-elbow-surgery',
+    summary:
+      "Shoulder and elbow problems — frozen shoulder, rotator cuff tears, repeated dislocation, tennis and golfer's elbow — are among the most common causes of arm pain. Most improve with physiotherapy, medicines or injections; keyhole (arthroscopic) surgery is advised for tears or instability that do not. Dr. Niranjan Ghag treats these conditions in Thane West.",
     name: 'Shoulder & Elbow Treatment',
     group: 'Sports Medicine',
     featured: false,

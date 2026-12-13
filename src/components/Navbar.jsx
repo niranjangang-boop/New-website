@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Link, NavLink, useT, LANGS, LANG_LABEL, lp, enPath } from '../lib/i18n.jsx';
+import { Link, NavLink, useT, LANGS, LANG_LABEL, lp, enPath, slash } from '../lib/i18n.jsx';
 import TRANSLATION_INDEX from '../data/translation-index.json';
 import { SITE } from '../data/site.js';
 import { PROCEDURES } from '../data/procedures.js';
@@ -41,7 +41,7 @@ function LanguageSwitch({ className = '' }) {
         l === t.lang ? (
           <span key={l} className="rounded-full bg-brand-gold/15 px-2.5 py-1 text-brand-brown" aria-current="true" lang={l}>{LANG_LABEL[l]}</span>
         ) : (
-          <a key={l} href={target(l)} hrefLang={l} lang={l} className="rounded-full px-2.5 py-1 text-slate-600 hover:text-brand-gold">{LANG_LABEL[l]}</a>
+          <a key={l} href={slash(target(l))} hrefLang={l} lang={l} className="rounded-full px-2.5 py-1 text-slate-600 hover:text-brand-gold">{LANG_LABEL[l]}</a>
         )
       )}
     </div>

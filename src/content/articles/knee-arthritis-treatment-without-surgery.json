@@ -63,5 +63,17 @@
     "non-surgical",
     "physiotherapy",
     "injections"
+  ],
+  "citations": [
+    {
+      "label": "Osteoarthritis in over 16s: diagnosis and management (NG226)",
+      "url": "https://www.nice.org.uk/guidance/ng226",
+      "publisher": "National Institute for Health and Care Excellence (NICE)"
+    },
+    {
+      "label": "Bannuru RR et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578-1589",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31278997/",
+      "publisher": "PubMed"
+    }
   ]
 }

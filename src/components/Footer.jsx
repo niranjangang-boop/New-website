@@ -3,7 +3,7 @@ import { SITE, CLINICS, SPECIALTIES, slugify } from '../data/site.js';
 import { PROCEDURES } from '../data/procedures.js';
 import { FOOTER_CREDENTIAL_LINE, ORCID_ID, ORCID_URL } from '../data/credentials.js';
 
-const featuredProcedures = PROCEDURES.filter((p) => p.featured);
+// All procedures are listed so every procedure page gets a sitewide internal link.
 
 export default function Footer() {
   const t = useT();
@@ -38,13 +38,13 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Procedures (featured only) */}
+        {/* Procedures (all) */}
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-gold">
             {t('Procedures')}
           </p>
           <ul className="space-y-2 text-sm">
-            {featuredProcedures.map((p) => (
+            {PROCEDURES.map((p) => (
               <li key={p.slug}>
                 <Link to={`/procedures/${p.slug}`} className="transition-colors hover:text-white">
                   {t(p.name)}

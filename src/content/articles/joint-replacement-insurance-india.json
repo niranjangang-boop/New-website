@@ -103,5 +103,17 @@
     "knee replacement",
     "hip replacement"
   ],
-  "dateModified": "2026-08-22"
+  "dateModified": "2026-08-22",
+  "citations": [
+    {
+      "label": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+      "url": "https://nha.gov.in/PM-JAY",
+      "publisher": "National Health Authority, Government of India"
+    },
+    {
+      "label": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "url": "https://www.myscheme.gov.in/schemes/mjpjay",
+      "publisher": "myScheme, Government of India"
+    }
+  ]
 }

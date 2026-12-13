@@ -41,6 +41,17 @@ export function lp(path, lang) {
   return path === '/' ? `/${lang}` : `/${lang}${path}`;
 }
 
+// '/contact' → '/contact/'. Every page is served at its trailing-slash URL (the
+// canonical), so internal links point there directly instead of through a
+// redirect. Files ('/llms.txt'), external links and anchors are left alone.
+export function slash(path) {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) return path;
+  const m = /^([^?#]*)(.*)$/.exec(path);
+  const base = m[1];
+  if (base.endsWith('/') || /\.[a-z0-9]{2,5}$/i.test(base)) return path;
+  return `${base}/${m[2]}`;
+}
+
 // English path for a (possibly localized) path: '/mr/contact' → '/contact'
 export function enPath(pathname) {
   return pathname.replace(/^\/(mr|hi)(?=\/|$)/, '') || '/';
@@ -60,10 +71,10 @@ export function translate(str, lang, vars) {
   return fill(lang === 'en' ? out : localizeHrefs(out, lang), vars);
 }
 
-// Rewrites internal href="/x" inside translated HTML strings to the same language.
+// Rewrites internal href="/x/" inside translated HTML strings to the same language.
 export function localizeHrefs(html, lang) {
   if (lang === 'en' || !html.includes('href="/')) return html;
-  return html.replace(/href="(\/[^"]*)"/g, (m, p) => `href="${lp(p, lang)}"`);
+  return html.replace(/href="(\/[^"]*)"/g, (m, p) => `href="${slash(lp(p, lang))}"`);
 }
 
 // Recursively translates every string in an object/array (data files such as
@@ -95,12 +106,12 @@ export function useT() {
 // in their language.
 export const Link = forwardRef(function Link({ to, ...rest }, ref) {
   const lang = useLang();
-  return <RLink ref={ref} to={typeof to === 'string' ? lp(to, lang) : to} {...rest} />;
+  return <RLink ref={ref} to={typeof to === 'string' ? slash(lp(to, lang)) : to} {...rest} />;
 });
 export const NavLink = forwardRef(function NavLink({ to, ...rest }, ref) {
   const lang = useLang();
-  const target = typeof to === 'string' ? lp(to, lang) : to;
-  return <RNavLink ref={ref} to={target} end={target === `/${lang}` || to === '/'} {...rest} />;
+  const target = typeof to === 'string' ? slash(lp(to, lang)) : to;
+  return <RNavLink ref={ref} to={target} end={target === `/${lang}/` || to === '/'} {...rest} />;
 });
 
 // Breadcrumb items in the page's language (names translated, paths prefixed).
