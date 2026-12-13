@@ -238,6 +238,10 @@ export default function Procedure() {
 
       {/* ── Content sections ───────────────────────────────────────────── */}
       <article className="mx-auto max-w-3xl px-4 py-14">
+        {/* Direct answer first: what it is, who it is for, who does it. */}
+        {proc.summary && (
+          <p className="mb-10 text-lg leading-relaxed text-slate-700">{proc.summary}</p>
+        )}
         {proc.sections.map((sec, i) => (
           <Reveal key={i} delay={(i % 3) * 80}>
             <section className="mb-10">

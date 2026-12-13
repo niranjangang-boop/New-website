@@ -124,7 +124,7 @@ export default function Home() {
           {t('Specialties')}
         </h2>
         <p className="mt-4 text-center text-slate-600 leading-relaxed">
-          <span dangerouslySetInnerHTML={{ __html: t('Dr. Ghag specialises in <a href="/procedures/knee-replacement" class="text-brand-gold underline hover:text-brand-brown">robotic knee replacement in Thane</a>, <a href="/procedures/hip-replacement" class="text-brand-gold underline hover:text-brand-brown">total hip replacement</a>, and <a href="/specialties/sports-arthroscopy" class="text-brand-gold underline hover:text-brand-brown">sports injury &amp; arthroscopy (keyhole) surgery</a>.') }} />
+          <span dangerouslySetInnerHTML={{ __html: t('Dr. Ghag specialises in <a href="/procedures/knee-replacement/" class="text-brand-gold underline hover:text-brand-brown">robotic knee replacement in Thane</a>, <a href="/procedures/hip-replacement/" class="text-brand-gold underline hover:text-brand-brown">total hip replacement</a>, and <a href="/specialties/sports-arthroscopy/" class="text-brand-gold underline hover:text-brand-brown">sports injury &amp; arthroscopy (keyhole) surgery</a>.') }} />
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {specialties.map((s, i) => (

@@ -1,5 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom';
-import { Link, useT, localCrumbs, lp } from '../lib/i18n.jsx';
+import { Link, useT, localCrumbs, lp, slash } from '../lib/i18n.jsx';
 import { useMemo } from 'react';
 import Seo from '../components/Seo.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -149,7 +149,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
             {LANGS.filter((l) => available.includes(l.code)).map((l) => (
               <a
                 key={l.code}
-                href={langPath(l.code)}
+                href={slash(langPath(l.code))}
                 hrefLang={l.code}
                 lang={l.code}
                 aria-current={lang === l.code ? 'page' : undefined}
@@ -330,7 +330,7 @@ export default function EducationArticle({ routeLang = 'en', preloaded = null })
         {lang !== 'en' && t.translationNote && (
           <p className="mt-10 text-xs text-slate-500">
             {t.translationNote}{' '}
-            <a href={langPath('en')} hrefLang="en" lang="en" className="underline">English</a>
+            <a href={slash(langPath('en'))} hrefLang="en" lang="en" className="underline">English</a>
           </p>
         )}
       </article>

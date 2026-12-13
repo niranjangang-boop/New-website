@@ -73,7 +73,7 @@
       "a": "ACL reconstruction is performed arthroscopically (keyhole surgery), usually as a day-care or one-night procedure. The torn ligament is replaced with a graft, most commonly the patient's own hamstring tendons."
     }
   ],
-  "footerNote": "Suspect an ACL injury? Read about <a href=\"/procedures/acl-reconstruction\">arthroscopic ACL reconstruction</a> and <a href=\"/specialties/sports-arthroscopy\">sports arthroscopy</a> with Dr. Ghag, or <a href=\"/book\">book an assessment</a>.",
+  "footerNote": "Suspect an ACL injury? Read about <a href=\"/procedures/acl-reconstruction/\">arthroscopic ACL reconstruction</a> and <a href=\"/specialties/sports-arthroscopy/\">sports arthroscopy</a> with Dr. Ghag, or <a href=\"/book/\">book an assessment</a>.",
   "tags": [
     "ACL",
     "sports injury",
@@ -81,5 +81,17 @@
     "arthroscopy",
     "ACL reconstruction",
     "ACL tear treatment"
+  ],
+  "citations": [
+    {
+      "label": "Anterior Cruciate Ligament (ACL) Injuries",
+      "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries",
+      "publisher": "American Academy of Orthopaedic Surgeons (OrthoInfo)"
+    },
+    {
+      "label": "Frobell RB et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331-42",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20660401/",
+      "publisher": "PubMed"
+    }
   ]
 }

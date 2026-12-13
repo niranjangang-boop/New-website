@@ -210,7 +210,7 @@ export default function Clinics() {
               {t('Book Appointment on WhatsApp')}
             </a>
             <p className="text-xs leading-relaxed text-slate-400">
-              <span dangerouslySetInnerHTML={{ __html: t('Your name, date and time go only to the clinic’s WhatsApp number to arrange your appointment. See the <a href="/privacy" class="underline hover:text-white">privacy policy</a>.') }} />
+              <span dangerouslySetInnerHTML={{ __html: t('Your name, date and time go only to the clinic’s WhatsApp number to arrange your appointment. See the <a href="/privacy/" class="underline hover:text-white">privacy policy</a>.') }} />
             </p>
           </div>
         </div>

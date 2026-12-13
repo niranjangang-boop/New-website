@@ -46,5 +46,22 @@
     "trauma",
     "bone healing",
     "surgery"
+  ],
+  "citations": [
+    {
+      "label": "Einhorn TA, Gerstenfeld LC. Fracture healing: mechanisms and interventions. Nat Rev Rheumatol. 2015;11(1):45-54",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25266456/",
+      "publisher": "PubMed"
+    },
+    {
+      "label": "Internal Fixation for Fractures",
+      "url": "https://www.orthoinfo.org/treatment/surgical-treatment/internal-fixation-for-fractures",
+      "publisher": "American Academy of Orthopaedic Surgeons (OrthoInfo)"
+    },
+    {
+      "label": "Fractures (non-complex): assessment and management (NG38)",
+      "url": "https://www.nice.org.uk/guidance/ng38",
+      "publisher": "National Institute for Health and Care Excellence (NICE)"
+    }
   ]
 }
